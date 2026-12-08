@@ -7,6 +7,67 @@ if (mobileMenuBtn && mobileMenu) {
   });
 }
 
+// 3-phase dynamic carousel on index.html
+const phaseCarousel = document.getElementById("phaseCarousel");
+if (phaseCarousel) {
+  const slides = phaseCarousel.querySelectorAll(".phase-slide");
+  const dots = phaseCarousel.querySelectorAll(".phase-dot");
+  const prevBtn = document.getElementById("phasePrev");
+  const nextBtn = document.getElementById("phaseNext");
+  let currentPhase = 0;
+  let timerId = null;
+
+  function showPhase(index) {
+    currentPhase = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      s.classList.toggle("hidden", i !== currentPhase);
+    });
+    dots.forEach((d, i) => {
+      d.className =
+        i === currentPhase
+          ? "phase-dot px-2.5 py-1 rounded font-mono text-xs font-semibold bg-navy text-white transition-colors"
+          : "phase-dot px-2.5 py-1 rounded font-mono text-xs font-semibold bg-stone text-muted hover:text-navy transition-colors";
+    });
+  }
+
+  function startAuto() {
+    stopAuto();
+    timerId = setInterval(() => showPhase(currentPhase + 1), 4000);
+  }
+
+  function stopAuto() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  dots.forEach((d) => {
+    d.addEventListener("click", () => {
+      showPhase(Number(d.dataset.phase));
+      startAuto();
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      showPhase(currentPhase - 1);
+      startAuto();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      showPhase(currentPhase + 1);
+      startAuto();
+    });
+  }
+
+  phaseCarousel.addEventListener("mouseenter", stopAuto);
+  phaseCarousel.addEventListener("mouseleave", startAuto);
+  showPhase(0);
+  startAuto();
+}
+
 // Role tabs on index.html
 window.switchRole = function (role) {
   const tabEmp = document.getElementById("tab-empresas");
