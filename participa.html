@@ -3,130 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Participa · LAIA</title>
+  <title>Participa — LAIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#F8FAFC',
+            border: '#E2E8F0',
+            cobalt: '#1D4ED8',
+            cobaltDark: '#1E3A8A',
+            amberTech: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">LAIA</span>
-        <span>Laboratorio Abierto de IA</span>
+<body class="bg-subtle text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="capacidades.html">Capacidades</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
-        <li><a href="gobernanza.html">Gobernanza</a></li>
-        <li><a href="participa.html" class="active">Participa</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="proyectos.html" class="btn btn-amber">Ver proyectos</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
+        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="proyectos.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Ver proyectos</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="kicker-emerald">Contacto y adhesión</div>
-        <h1>Plantea un reto o únete a LAIA</h1>
-        <p>Dos vías directas: orientación técnica inicial para empresas e instituciones en la Clínica de IA, o incorporación de profesorado e investigadores de UNIOVI.</p>
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Contacto y adhesión</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+          Plantea un reto o únete a LAIA
+        </h1>
+        <p class="text-muted mt-3 text-base">
+          Dos canales directos: orientación técnica inicial para empresas e instituciones en la Clínica de IA, o incorporación de profesorado e investigadores de UNIOVI.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Form Empresas -->
+        <div class="bg-white border border-border rounded-xl p-6 sm:p-7">
+          <span class="font-mono text-xs text-cobalt font-semibold">EMPRESAS, SALUD Y CONCEJOS</span>
+          <h2 class="font-display font-bold text-xl text-ink mt-1.5">Solicitar sesión en la Clínica de IA</h2>
+          <p class="text-sm text-muted mt-1 mb-5">Describe brevemente tu necesidad y te orientamos sobre viabilidad técnica y grupos competentes.</p>
+          <form id="formEmpresa" class="space-y-4">
+            <div>
+              <label for="empNombre" class="block text-xs font-semibold text-ink mb-1">Entidad y persona de contacto</label>
+              <input type="text" id="empNombre" required placeholder="Ej. Empresa Asturiana S.L. · Ana García" class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt" />
+            </div>
+            <div>
+              <label for="empLinea" class="block text-xs font-semibold text-ink mb-1">Línea de interés</label>
+              <select id="empLinea" class="w-full px-3 py-2 text-sm border border-border rounded-md bg-white focus:outline-none focus:border-cobalt">
+                <option>Simplificación de procedimientos</option>
+                <option>Automatización de procesos</option>
+                <option>Gemelos digitales</option>
+                <option>Democratización del software / Vibe Coding</option>
+                <option>Salud y biomedicina</option>
+                <option>Entidad Colaboradora / Socio Protector</option>
+              </select>
+            </div>
+            <div>
+              <label for="empDesc" class="block text-xs font-semibold text-ink mb-1">Problema o reto</label>
+              <textarea id="empDesc" rows="3" required placeholder="Qué proceso quieres mejorar, qué datos tienes y qué resultado buscas..." class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">
+              Generar solicitud para Clínica de IA
+            </button>
+            <div id="toastEmpresa" class="hidden p-3 text-xs bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-md"></div>
+          </form>
+        </div>
+
+        <!-- Form PDI -->
+        <div class="bg-white border border-border rounded-xl p-6 sm:p-7">
+          <span class="font-mono text-xs text-amberTech font-semibold">PDI E INVESTIGADORES UNIOVI</span>
+          <h2 class="font-display font-bold text-xl text-ink mt-1.5">Únete como socio/a investigador</h2>
+          <p class="text-sm text-muted mt-1 mb-5">Aporta tu primer caso práctico al portafolio y participa en la red de transferencia.</p>
+          <form id="formPDI" class="space-y-4">
+            <div>
+              <label for="pdiNombre" class="block text-xs font-semibold text-ink mb-1">Nombre, departamento y grupo</label>
+              <input type="text" id="pdiNombre" required placeholder="Ej. Prof. Carlos López · Dpto. Informática · Grupo X" class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt" />
+            </div>
+            <div>
+              <label for="pdiRol" class="block text-xs font-semibold text-ink mb-1">Modalidad de participación</label>
+              <select id="pdiRol" class="w-full px-3 py-2 text-sm border border-border rounded-md bg-white focus:outline-none focus:border-cobalt">
+                <option>Socio/a Promotor o de Número (con caso para portafolio)</option>
+                <option>Participar en Clínica de IA / Sesiones intensivas</option>
+                <option>Proponer retos de TFG / TFM abiertos</option>
+              </select>
+            </div>
+            <div>
+              <label for="pdiCaso" class="block text-xs font-semibold text-ink mb-1">Caso real o capacidad técnica</label>
+              <textarea id="pdiCaso" rows="3" required placeholder="Breve descripción de tu línea en IA, vibe coding o aplicación real..." class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-ink hover:bg-cobalt rounded-md transition-colors">
+              Generar solicitud de adhesión PDI
+            </button>
+            <div id="toastPDI" class="hidden p-3 text-xs bg-blue-50 text-blue-900 border border-blue-200 rounded-md"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Hoja de ruta 90 días -->
+      <div class="mt-12">
+        <span class="font-mono text-xs uppercase tracking-wider text-muted font-semibold">Hoja de ruta · Primeros 90 días</span>
+        <div class="grid sm:grid-cols-3 gap-4 mt-4">
+          <div class="bg-white border border-border rounded-xl p-5">
+            <div class="font-mono text-xs text-cobalt font-semibold">SEMANAS 1–3</div>
+            <h3 class="font-display font-bold text-base text-ink mt-1">Constitución y portafolio</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Acta fundacional, inscripción en el Principado, web y portafolio inicial de 10–12 casos.</p>
+          </div>
+          <div class="bg-white border border-border rounded-xl p-5">
+            <div class="font-mono text-xs text-cobalt font-semibold">SEMANAS 4–6</div>
+            <h3 class="font-display font-bold text-base text-ink mt-1">Presentación pública</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Demostraciones en vivo y arranque de tres proyectos iniciales con empresas o instituciones.</p>
+          </div>
+          <div class="bg-white border border-border rounded-xl p-5">
+            <div class="font-mono text-xs text-amberTech font-semibold">SEMANAS 7–12</div>
+            <h3 class="font-display font-bold text-base text-ink mt-1">Primeras réplicas</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Sesiones intensivas, convocatoria abierta de retos y balance de impacto a los 90 días.</p>
+          </div>
+        </div>
       </div>
     </div>
-
-    <section class="section">
-      <div class="container">
-        <div class="grid-2">
-          <div class="stone-card">
-            <div class="card-num">EMPRESAS, ADMINISTRACIONES Y ENTIDADES</div>
-            <h3>Solicitar sesión en la Clínica de IA</h3>
-            <p style="margin-bottom: 1rem;">Cuéntanos tu necesidad y te orientamos sobre viabilidad técnica, enfoque y posibles grupos de investigación.</p>
-            <form id="formEmpresa">
-              <div class="form-group">
-                <label for="empNombre">Entidad y persona de contacto</label>
-                <input type="text" id="empNombre" required placeholder="Ej. Empresa Asturiana S.L. · Ana García" />
-              </div>
-              <div class="form-group">
-                <label for="empLinea">Línea de interés</label>
-                <select id="empLinea">
-                  <option>Simplificación de procedimientos</option>
-                  <option>Automatización de procesos</option>
-                  <option>Gemelos digitales</option>
-                  <option>Democratización del software / Vibe Coding</option>
-                  <option>Salud y biomedicina</option>
-                  <option>Entidad Colaboradora / Socio Protector</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="empDesc">Describe brevemente el problema o reto</label>
-                <textarea id="empDesc" required placeholder="Qué proceso quieres mejorar, qué datos tienes y qué resultado buscas..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-emerald" style="width: 100%;">Generar solicitud para Clínica de IA</button>
-              <div class="toast" id="toastEmpresa"></div>
-            </form>
-          </div>
-
-          <div class="stone-card" style="border-top-color: var(--amber);">
-            <div class="card-num" style="color: #b4690e;">PDI E INVESTIGADORES DE UNIOVI</div>
-            <h3>Únete como socio/a investigador</h3>
-            <p style="margin-bottom: 1rem;">Aporta tu primer caso práctico al portafolio y participa en la red de transferencia y prototipado.</p>
-            <form id="formPDI">
-              <div class="form-group">
-                <label for="pdiNombre">Nombre, departamento y grupo de investigación</label>
-                <input type="text" id="pdiNombre" required placeholder="Ej. Prof. Carlos López · Dpto. Informática · Grupo X" />
-              </div>
-              <div class="form-group">
-                <label for="pdiRol">Modalidad de participación</label>
-                <select id="pdiRol">
-                  <option>Socio/a Promotor o de Número (con caso para el portafolio)</option>
-                  <option>Participar en Clínica de IA / Sesiones intensivas</option>
-                  <option>Proponer retos de TFG / TFM abiertos</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="pdiCaso">Caso real o capacidad técnica que aportas</label>
-                <textarea id="pdiCaso" required placeholder="Breve descripción de tu línea en IA, vibe coding o aplicación real demostrada..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-navy" style="width: 100%;">Generar solicitud de adhesión PDI</button>
-              <div class="toast" id="toastPDI"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="kicker-emerald">Hoja de ruta · Primeros 90 días</div>
-        <div class="grid-3">
-          <div class="stone-card">
-            <div class="card-num">Semanas 1–3</div>
-            <h3>Constitución y portafolio</h3>
-            <p>Acta fundacional y estatutos, inscripción en el Principado, web y portafolio inicial de 10–12 casos.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">Semanas 4–6</div>
-            <h3>Presentación pública</h3>
-            <p>Presentación con demostraciones reales y arranque de tres proyectos iniciales con empresas o instituciones.</p>
-          </div>
-          <div class="navy-card">
-            <div class="card-num">Semanas 7–12</div>
-            <h3>Primeras réplicas</h3>
-            <p>Sesiones intensivas con entidades, convocatoria abierta de retos y balance de impacto a los 90 días.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
-      <div>Impulsada por profesorado e investigadores · Enfoque abierto, medido y responsable</div>
+  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div class="flex gap-5 font-mono">
+        <a href="index.html" class="hover:text-ink">INICIO</a>
+        <a href="proyectos.html" class="hover:text-ink">PROYECTOS</a>
+      </div>
     </div>
   </footer>
 

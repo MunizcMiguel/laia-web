@@ -3,146 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capacidades · LAIA</title>
+  <title>Capacidades — LAIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#F8FAFC',
+            border: '#E2E8F0',
+            cobalt: '#1D4ED8',
+            cobaltDark: '#1E3A8A',
+            amberTech: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">LAIA</span>
-        <span>Laboratorio Abierto de IA</span>
+<body class="bg-white text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="capacidades.html" class="active">Capacidades</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
-        <li><a href="gobernanza.html">Gobernanza</a></li>
-        <li><a href="participa.html">Participa</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="participa.html" class="btn btn-amber">Clínica de IA / Únete</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
+        <a href="capacidades.html" class="text-ink font-semibold">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Clínica de IA / Únete</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-semibold text-cobalt py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="kicker-emerald">Líneas de trabajo y formatos</div>
-        <h1>Cinco líneas y un eje transversal</h1>
-        <p>Capacidades aplicadas en ingeniería, industria, biomedicina, administración pública y democratización del software mediante IA y <em>vibe coding</em>.</p>
-      </div>
-    </div>
+  <main class="flex-1">
+    <section class="py-12 sm:py-16 border-b border-border bg-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Líneas de trabajo</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+          Cinco líneas técnicas y un eje transversal obligatorio
+        </h1>
+        <p class="text-muted mt-3 max-w-2xl text-base">
+          Capacidades aplicadas en ingeniería, industria, biomedicina, administración pública y democratización del software mediante IA y <em>vibe coding</em>.
+        </p>
 
-    <!-- 5+1 Lines (Slide 7) -->
-    <section class="section">
-      <div class="container">
-        <div class="grid-3">
-          <div class="stone-card">
-            <div class="card-num">01</div>
-            <h3>Simplificación de procedimientos</h3>
-            <p>Trámites, triaje documental, licitaciones y gestión ágil en empresas e instituciones públicas.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
+            <span class="font-mono text-xs text-cobalt font-semibold">01 / PROCEDIMIENTOS</span>
+            <h2 class="font-display font-bold text-lg text-ink mt-2">Simplificación administrativa</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Trámites, triaje documental inteligente, apoyo a licitaciones y gestión ágil en empresas e instituciones públicas.</p>
           </div>
-          <div class="stone-card">
-            <div class="card-num">02</div>
-            <h3>Automatización de procesos</h3>
-            <p>Visión artificial, mantenimiento predictivo y automatización en industria, laboratorios y servicios.</p>
+          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
+            <span class="font-mono text-xs text-cobalt font-semibold">02 / INDUSTRIA</span>
+            <h2 class="font-display font-bold text-lg text-ink mt-2">Automatización de procesos</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Visión artificial en línea, mantenimiento predictivo y automatización operativa en planta, laboratorios y servicios.</p>
           </div>
-          <div class="stone-card">
-            <div class="card-num">03</div>
-            <h3>Gemelos digitales</h3>
-            <p>Modelización y simulación para industria, energía, edificios, infraestructuras y territorio.</p>
+          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
+            <span class="font-mono text-xs text-cobalt font-semibold">03 / SIMULACIÓN</span>
+            <h2 class="font-display font-bold text-lg text-ink mt-2">Gemelos digitales</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Modelización predictiva y simulación para industria, eficiencia energética, edificios, infraestructuras y territorio.</p>
           </div>
-          <div class="stone-card">
-            <div class="card-num">04</div>
-            <h3>Democratización del software</h3>
-            <p>Herramientas abiertas y <em>vibe coding</em> para que personas no programadoras creen y adapten soluciones.</p>
+          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
+            <span class="font-mono text-xs text-amberTech font-semibold">04 / VIBE CODING</span>
+            <h2 class="font-display font-bold text-lg text-ink mt-2">Democratización del software</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Herramientas abiertas y metodologías de <em>vibe coding</em> para que personal no programador cree y adapte sus propias soluciones.</p>
           </div>
-          <div class="stone-card">
-            <div class="card-num">05</div>
-            <h3>Salud y biomedicina</h3>
-            <p>Biomedicina, gestión sanitaria, apoyo al diagnóstico clínico y herramientas de accesibilidad.</p>
+          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
+            <span class="font-mono text-xs text-cobalt font-semibold">05 / BIOMEDICINA</span>
+            <h2 class="font-display font-bold text-lg text-ink mt-2">Salud y accesibilidad</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Apoyo al diagnóstico clínico, gestión sanitaria, análisis de señal biomédica y herramientas accesibles para entidades sociales.</p>
           </div>
-          <div class="navy-card">
-            <div class="card-num">Transversal</div>
-            <h3>IA responsable</h3>
-            <p>Privacidad (RGPD/LOPDGDD), anonimización verificada, mitigación de sesgos, explicabilidad, sostenibilidad y cumplimiento del Reglamento (UE) 2024/1689 (AI Act).</p>
+          <div class="p-6 bg-ink text-white border border-ink rounded-xl">
+            <span class="font-mono text-xs text-amber-400 font-semibold">TRANSVERSAL / AI ACT</span>
+            <h2 class="font-display font-bold text-lg text-white mt-2">IA responsable y cumplimiento</h2>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">Privacidad desde el diseño, anonimización verificada, mitigación de sesgos, explicabilidad y cumplimiento del RGPD y Reglamento (UE) 2024/1689.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 Formats (Slide 10) -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="kicker-emerald">Qué hacemos</div>
-        <h2 class="section-title">Cinco formatos de actividad</h2>
-        <div class="grid-5">
-          <div class="stone-card">
-            <div class="card-num">01</div>
-            <h3>Portafolio de casos</h3>
-            <p>Aplicaciones reales: problema, solución, resultado medido y demostración breve.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">02</div>
-            <h3>Clínica de IA</h3>
-            <p>Una empresa, servicio o entidad plantea su problema y le orientamos sobre cómo abordarlo.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">03</div>
-            <h3>Sesiones intensivas</h3>
-            <p>Profesorado, estudiantes y personal de la entidad trabajan juntos hasta llegar a un prototipo.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">04</div>
-            <h3>Materiales abiertos</h3>
-            <p>Código, plantillas y guías de implantación para aplicar la solución de forma autónoma.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">05</div>
-            <h3>Formación de referentes</h3>
-            <p>Personas en empresas, servicios y concejos que extienden las soluciones internamente.</p>
-          </div>
+    <section class="py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Formatos de actividad</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">Cinco vías prácticas de transferencia</h2>
         </div>
-      </div>
-    </section>
 
-    <!-- Positioning (Slide 6) -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="kicker-emerald">Posicionamiento en el ecosistema</div>
-        <h2 class="section-title">Complementarios a lo que ya existe</h2>
-        <div class="grid-3">
-          <div class="stone-card">
-            <div class="card-num">CEISIA</div>
-            <h3>Reflexión sobre el impacto de la IA</h3>
-            <p>Aspectos técnicos, educativos, humanísticos y jurídico-sociales.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-5 bg-subtle border border-border rounded-xl">
+            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F01</div>
+            <h3 class="font-display font-bold text-sm text-ink">Portafolio de casos</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Aplicaciones reales documentadas con problema, solución y métrica.</p>
           </div>
-          <div class="stone-card">
-            <div class="card-num">Cátedras de empresa</div>
-            <h3>IA vinculada a un patrocinador</h3>
-            <p>Formación e investigación ligadas a una empresa o institución concreta.</p>
+          <div class="p-5 bg-subtle border border-border rounded-xl">
+            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F02</div>
+            <h3 class="font-display font-bold text-sm text-ink">Clínica de IA</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Orientación inicial ante problemas planteados por empresas o concejos.</p>
           </div>
-          <div class="navy-card">
-            <div class="card-num">LAIA</div>
-            <h3>Aplicación práctica y réplica</h3>
-            <p>Aplicaciones que funcionan, documentadas para que cualquier empresa, servicio o entidad pueda adoptarlas.</p>
+          <div class="p-5 bg-subtle border border-border rounded-xl">
+            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F03</div>
+            <h3 class="font-display font-bold text-sm text-ink">Sesiones intensivas</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Co-creación rápida de prototipos entre PDI, estudiantes y entidad.</p>
+          </div>
+          <div class="p-5 bg-subtle border border-border rounded-xl">
+            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F04</div>
+            <h3 class="font-display font-bold text-sm text-ink">Materiales abiertos</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Código, plantillas y guías bajo licencia abierta para réplica autónoma.</p>
+          </div>
+          <div class="p-5 bg-subtle border border-border rounded-xl">
+            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F05</div>
+            <h3 class="font-display font-bold text-sm text-ink">Formación de referentes</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Capacitación de personal interno para extender soluciones en su entidad.</p>
           </div>
         </div>
-        <p class="bottom-statement">Proponemos colaborar con el CEISIA, institutos y cátedras, no competir con ellos.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
-      <div><a href="proyectos.html" style="color: var(--amber); text-decoration: none; font-weight: 700;">Ver escaparate de proyectos &rarr;</a></div>
+  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div class="flex gap-5 font-mono">
+        <a href="proyectos.html" class="text-cobalt font-semibold hover:underline">VER PROYECTOS &rarr;</a>
+      </div>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

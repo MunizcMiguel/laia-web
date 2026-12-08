@@ -3,149 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAIA · Laboratorio Abierto de Inteligencia Artificial</title>
-  <meta name="description" content="IA aplicada a problemas prácticos de ingeniería y biomedicina, al servicio de la sociedad. Asociación independiente impulsada por profesorado de la Universidad de Oviedo." />
+  <title>LAIA — Laboratorio Abierto de Inteligencia Artificial | Asturias</title>
+  <meta name="description" content="IA aplicada y transferencia tecnológica impulsada por profesorado e investigadores de la Universidad de Oviedo." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#F8FAFC',
+            border: '#E2E8F0',
+            cobalt: '#1D4ED8',
+            cobaltDark: '#1E3A8A',
+            amberTech: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #0F172A; -webkit-font-smoothing: antialiased; }
+    .grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+    }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">LAIA</span>
-        <span>Laboratorio Abierto de IA</span>
+<body class="selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Inicio</a></li>
-        <li><a href="capacidades.html">Capacidades</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
-        <li><a href="gobernanza.html">Gobernanza</a></li>
-        <li><a href="participa.html">Participa</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="participa.html" class="btn btn-amber">Clínica de IA / Únete</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="index.html" class="text-ink font-semibold">Inicio</a>
+        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">
+          Clínica de IA / Únete
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-semibold text-cobalt py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero (Slide 1) -->
-    <section class="hero-dark">
-      <div class="container hero-grid">
-        <div>
-          <div class="kicker-amber">Asociación sin ánimo de lucro · Principado de Asturias</div>
-          <h1>LAIA</h1>
-          <div class="hero-sub">Laboratorio Abierto de IA</div>
-          <p class="hero-lead">
-            IA aplicada y <em>vibe coding</em> para resolver problemas prácticos de ingeniería, biomedicina, empresas y administraciones, al servicio de la sociedad.
-          </p>
-          <div class="hero-actions">
-            <a href="proyectos.html" class="btn btn-amber">Ver escaparate de proyectos</a>
-            <a href="capacidades.html" class="btn btn-ghost-light">Explorar capacidades</a>
-            <a href="participa.html" class="btn btn-emerald">Únete / Clínica de IA</a>
-          </div>
-          <div class="hero-footnote">
-            Asociación independiente impulsada por profesorado e investigadores de la Universidad de Oviedo · Canalización de proyectos vía art. 60 LOSU / FUO.
-          </div>
-        </div>
+  <main class="flex-1">
+    <!-- HERO -->
+    <section class="relative grid-bg border-b border-border overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-20">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border text-xs font-mono text-muted">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              ASOCIACIÓN SIN ÁNIMO DE LUCRO · PRINCIPADO DE ASTURIAS
+            </div>
 
-        <div class="network-wrap">
-          <svg class="network-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Outer slate lines -->
-            <line x1="90" y1="75" x2="45" y2="35" stroke="#476680" stroke-width="1.5"/>
-            <line x1="275" y1="65" x2="320" y2="25" stroke="#476680" stroke-width="1.5"/>
-            <line x1="295" y1="195" x2="335" y2="245" stroke="#476680" stroke-width="1.5"/>
-            <line x1="78" y1="220" x2="35" y2="275" stroke="#476680" stroke-width="1.5"/>
-            <!-- Polygon edges -->
-            <polygon points="90,75 275,65 295,195 190,275 78,220" stroke="#365978" stroke-width="1.8" fill="none"/>
-            <!-- Spokes to center -->
-            <line x1="182" y1="158" x2="90" y2="75" stroke="#365978" stroke-width="1.8"/>
-            <line x1="182" y1="158" x2="275" y2="65" stroke="#365978" stroke-width="1.8"/>
-            <line x1="182" y1="158" x2="295" y2="195" stroke="#365978" stroke-width="1.8"/>
-            <line x1="182" y1="158" x2="190" y2="275" stroke="#365978" stroke-width="1.8"/>
-            <line x1="182" y1="158" x2="78" y2="220" stroke="#365978" stroke-width="1.8"/>
-            <!-- Outer satellite dots -->
-            <circle cx="45" cy="35" r="5" fill="#648199"/>
-            <circle cx="320" cy="25" r="5" fill="#648199"/>
-            <circle cx="335" cy="245" r="5" fill="#648199"/>
-            <circle cx="35" cy="275" r="5" fill="#648199"/>
-            <!-- Emerald nodes -->
-            <circle cx="90" cy="75" r="11" fill="#188b66"/>
-            <circle cx="275" cy="65" r="11" fill="#188b66"/>
-            <circle cx="295" cy="195" r="11" fill="#188b66"/>
-            <circle cx="190" cy="275" r="11" fill="#188b66"/>
-            <circle cx="78" cy="220" r="11" fill="#188b66"/>
-            <!-- Central Amber node -->
-            <circle cx="182" cy="158" r="20" fill="#e8a33d"/>
-          </svg>
-        </div>
-      </div>
-    </section>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+              IA aplicada y transferencia real para la industria y lo público en Asturias.
+            </h1>
 
-    <!-- Enfoque (Slide 3) -->
-    <section class="section">
-      <div class="container">
-        <div class="kicker-emerald">Enfoque</div>
-        <h2 class="section-title">Un enfoque de ingeniería: del problema al resultado medido</h2>
-        <div class="grid-4">
-          <div class="stone-card">
-            <div class="card-num">1 · Problema</div>
-            <h3>Una necesidad concreta</h3>
-            <p>Partimos de un problema real, planteado por quien lo tiene.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">2 · Solución</div>
-            <h3>Diseño y validación</h3>
-            <p>Prototipo (IA o <em>vibe coding</em>) y prueba en el entorno real de uso.</p>
-          </div>
-          <div class="stone-card">
-            <div class="card-num">3 · Resultado</div>
-            <h3>Mejora medida</h3>
-            <p>Tiempo, coste, calidad o seguridad, con datos verificables.</p>
-          </div>
-          <div class="navy-card">
-            <div class="card-num">4 · Transferencia</div>
-            <h3>Aplicable por otros</h3>
-            <p>Documentación y herramientas abiertas para replicarlo o escalarlo vía UNIOVI.</p>
-          </div>
-        </div>
-        <p class="bottom-statement">El objetivo final es el bienestar de las personas, a través de soluciones útiles.</p>
-      </div>
-    </section>
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              Impulsado por profesorado e investigadores de la <strong class="font-semibold text-ink">Universidad de Oviedo</strong>. Conectamos necesidades reales de empresas, salud y concejos con prototipos medibles y canalización directa vía <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-ink">art. 60 LOSU / FUO</span>.
+            </p>
 
-    <!-- Dual Audience Entry -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="kicker-emerald">Dos caminos</div>
-        <h2 class="section-title">¿Cómo encajas en LAIA?</h2>
-        <div class="grid-2">
-          <div class="stone-card">
-            <div class="card-num">EMPRESAS, SALUD Y CONCEJOS ASTURIANOS</div>
-            <h3>Descubre la capacidad real en IA de los investigadores de UNIOVI</h3>
-            <ul class="bullet-list">
-              <li>Explora el portafolio de soluciones reales en automatización, gemelos digitales, biomedicina y <em>vibe coding</em>.</li>
-              <li>Consulta tu reto en la <strong>Clínica de IA</strong> para recibir orientación técnica inicial.</li>
-              <li>Si necesitas un desarrollo a medida, contrata directamente con el grupo de investigación competente (art. 60 LOSU / FUO), sin comisiones.</li>
-            </ul>
-            <div style="margin-top: 1.2rem;">
-              <a href="proyectos.html" class="btn btn-emerald">Ver proyectos</a>
-              <a href="participa.html" class="btn btn-navy" style="margin-left: 0.4rem;">Ir a Clínica de IA</a>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="proyectos.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">
+                Explorar escaparate de proyectos
+              </a>
+              <a href="participa.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-ink bg-white hover:bg-subtle border border-border rounded-md transition-colors">
+                Solicitar Clínica de IA
+              </a>
             </div>
           </div>
 
-          <div class="navy-card">
-            <div class="card-num">PDI E INVESTIGADORES DE UNIOVI</div>
-            <h3>Suma tus casos y atrae proyectos de transferencia con reglas claras</h3>
-            <ul class="bullet-list">
-              <li>Asociación sin ánimo de lucro con Junta Directiva 100 % gratuita, compatible con tus retribuciones en contratos FUO / art. 60 LOSU.</li>
-              <li>Respeto íntegro a la titularidad previa de UNIOVI sobre tus desarrollos.</li>
-              <li>Registro Único de Demandas en 24 h, derecho de origen garantizado y reparto transparente.</li>
+          <div class="lg:col-span-5">
+            <div class="bg-white border border-border rounded-xl p-6 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-border pb-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-muted">Arquitectura de Transferencia</span>
+                <span class="font-mono text-xs text-cobalt font-medium">UNIOVI · LOSU</span>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex gap-3.5">
+                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">01</div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-ink">Diagnóstico abierto en Clínica de IA</h2>
+                    <p class="text-xs text-muted mt-0.5 leading-relaxed">Orientación técnica inicial sin coste ni intermediarios para validar viabilidad y datos.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5">
+                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">02</div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-ink">Prototipado rápido y Vibe Coding</h2>
+                    <p class="text-xs text-muted mt-0.5 leading-relaxed">Validación en entorno real antes de acometer grandes inversiones de software.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5">
+                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">03</div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-ink">Contratación directa con grupos UNIOVI</h2>
+                    <p class="text-xs text-muted mt-0.5 leading-relaxed">Sin comisiones de asociación; trazabilidad total y respeto íntegro a la PI previa.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-border grid grid-cols-3 gap-2 text-center">
+                <div class="bg-subtle rounded p-2">
+                  <div class="font-display font-bold text-ink text-base">0%</div>
+                  <div class="text-[11px] text-muted">Comisión LAIA</div>
+                </div>
+                <div class="bg-subtle rounded p-2">
+                  <div class="font-display font-bold text-ink text-base">24h</div>
+                  <div class="text-[11px] text-muted">Registro RRI</div>
+                </div>
+                <div class="bg-subtle rounded p-2">
+                  <div class="font-display font-bold text-ink text-base">5</div>
+                  <div class="text-[11px] text-muted">Áreas técnicas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFILES: Selector interactivo Empresas vs PDI -->
+    <section class="py-14 sm:py-16 bg-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Cómo encajas en LAIA</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">
+            Dos caminos claros, una misma metodología de ingeniería
+          </h2>
+        </div>
+
+        <div class="inline-flex p-1 bg-white border border-border rounded-lg mb-7">
+          <button onclick="switchRole('empresas')" id="tab-empresas" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-ink text-white transition-all">
+            Empresas, Salud y Concejos
+          </button>
+          <button onclick="switchRole('pdi')" id="tab-pdi" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md text-muted hover:text-ink transition-all">
+            PDI e Investigadores UNIOVI
+          </button>
+        </div>
+
+        <div id="panel-empresas" class="bg-white border border-border rounded-xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="font-mono text-xs text-amberTech bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded">PARA ENTIDADES Y ADMINISTRACIONES</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">
+              Accede a la capacidad real en IA de los grupos de investigación de Asturias
+            </h3>
+            <ul class="space-y-3 text-sm text-muted">
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Portafolio probado:</strong> Casos reales en automatización industrial, gemelos digitales, biomedicina y gestión municipal.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Clínica de IA gratuita:</strong> Trae tu problema técnico y te orientamos sobre viabilidad, datos y enfoque antes de invertir.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Contratación limpia:</strong> Desarrollo a medida contratado directamente con el grupo competente vía art. 60 LOSU / FUO.</span></li>
             </ul>
-            <div style="margin-top: 1.2rem;">
-              <a href="gobernanza.html" class="btn btn-ghost-light">Ver reglas y RRI</a>
-              <a href="participa.html" class="btn btn-amber" style="margin-left: 0.4rem;">Unirme a LAIA</a>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">Solicitar sesión en Clínica de IA &rarr;</a>
+              <a href="proyectos.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink border border-border hover:bg-subtle rounded-md transition-colors">Ver casos de éxito</a>
+            </div>
+          </div>
+          <div class="md:col-span-5 bg-subtle border border-border rounded-lg p-5 space-y-3">
+            <div class="font-mono text-xs text-muted uppercase">Ciclo de trabajo LAIA</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">1. Problema:</span> Necesidad concreta planteada por quien la sufre.</div>
+              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">2. Validación:</span> Prototipo rápido probado en entorno real de uso.</div>
+              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">3. Resultado:</span> Mejora medida en tiempo, coste, calidad o seguridad.</div>
+              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">4. Réplica:</span> Herramientas abiertas y escalado vía UNIOVI.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-pdi" class="hidden bg-white border border-border rounded-xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="font-mono text-xs text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">PARA INVESTIGADORES UNIOVI</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">
+              Suma tus casos prácticos y atrae proyectos de transferencia con reglas blindadas
+            </h3>
+            <ul class="space-y-3 text-sm text-muted">
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">100% compatible con tu actividad:</strong> Junta Directiva sin retribución; compatible con tus contratos FUO / art. 60 LOSU.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Protección de Propiedad Intelectual:</strong> Respeto íntegro a la titularidad previa de UNIOVI sobre tus desarrollos.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Equidad interna auditada:</strong> Registro Único de Demandas en 24h, derecho de origen garantizado y rotación ponderada.</span></li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Adherirme como socio/a investigador &rarr;</a>
+              <a href="gobernanza.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink border border-border hover:bg-subtle rounded-md transition-colors">Leer reglas RRI</a>
+            </div>
+          </div>
+          <div class="md:col-span-5 bg-subtle border border-border rounded-lg p-5 space-y-3">
+            <div class="font-mono text-xs text-muted uppercase">Posicionamiento en Asturias</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 bg-white border border-border rounded"><div class="font-semibold text-ink">CEISIA</div><div class="text-muted mt-0.5">Reflexión técnica, educativa, humanística y jurídico-social.</div></div>
+              <div class="p-3 bg-white border border-border rounded"><div class="font-semibold text-ink">Cátedras de empresa</div><div class="text-muted mt-0.5">Formación e investigación ligada a un patrocinador concreto.</div></div>
+              <div class="p-3 bg-blue-50/70 border border-blue-200 rounded"><div class="font-semibold text-cobalt">LAIA (Nuestro espacio)</div><div class="text-ink mt-0.5">Aplicación práctica, prototipado rápido y réplica abierta.</div></div>
             </div>
           </div>
         </div>
@@ -153,11 +239,20 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
-      <div>Impulsada por profesorado e investigadores · Enfoque abierto, medido y responsable</div>
+  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div>
+        <span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias
+      </div>
+      <div class="flex gap-5 font-mono">
+        <a href="capacidades.html" class="hover:text-ink">CAPACIDADES</a>
+        <a href="proyectos.html" class="hover:text-ink">PROYECTOS</a>
+        <a href="gobernanza.html" class="hover:text-ink">GOBERNANZA</a>
+        <a href="participa.html" class="hover:text-ink">PARTICIPA</a>
+      </div>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

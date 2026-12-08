@@ -3,151 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gobernanza · LAIA</title>
+  <title>Gobernanza y RRI — LAIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#F8FAFC',
+            border: '#E2E8F0',
+            cobalt: '#1D4ED8',
+            cobaltDark: '#1E3A8A',
+            amberTech: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">LAIA</span>
-        <span>Laboratorio Abierto de IA</span>
+<body class="bg-white text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="capacidades.html">Capacidades</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
-        <li><a href="gobernanza.html" class="active">Gobernanza</a></li>
-        <li><a href="participa.html">Participa</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="participa.html" class="btn btn-amber">Clínica de IA / Únete</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
+        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="text-ink font-semibold">Gobernanza y RRI</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Clínica de IA / Únete</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-semibold text-cobalt py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="kicker-emerald">Modelo de funcionamiento · Estatutos y RRI</div>
-        <h1>La asociación coordina; la Universidad canaliza los proyectos</h1>
-        <p>Síntesis de las reglas esenciales de los Estatutos y del Reglamento de Régimen Interno (RRI) para garantizar transparencia, compatibilidad del PDI y equidad.</p>
-      </div>
-    </div>
+  <main class="flex-1">
+    <section class="py-12 sm:py-16 border-b border-border bg-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Estatutos y Reglamento Interno</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+          La asociación coordina; la Universidad canaliza los proyectos
+        </h1>
+        <p class="text-muted mt-3 max-w-2xl text-base">
+          Arquitectura jurídica diseñada para proteger la incompatibilidad del PDI, respetar la propiedad intelectual de UNIOVI y repartir oportunidades con trazabilidad.
+        </p>
 
-    <!-- Flow Diagram (Slide 8) -->
-    <section class="section">
-      <div class="container">
-        <div class="model-flow">
-          <div class="navy-card">
-            <div class="card-num">Asociación LAIA</div>
-            <h3>Comunidad y difusión</h3>
-            <ul class="bullet-list">
-              <li>Comunidad, web y comunicación</li>
-              <li>Clínica de IA y orientación</li>
-              <li>Jornadas y formación abierta</li>
-              <li>Contacto con empresas, instituciones y entidades</li>
-              <li>Materiales abiertos con desarrollos nuevos</li>
+        <!-- Separación limpia en 2 tarjetas Bento -->
+        <div class="grid md:grid-cols-2 gap-6 mt-10">
+          <div class="bg-white border border-border rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <span class="font-mono text-xs font-semibold text-cobalt">01 / ASOCIACIÓN LAIA</span>
+              <span class="font-mono text-[11px] bg-subtle border border-border px-2 py-0.5 rounded text-muted">SIN ÁNIMO DE LUCRO</span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-ink">Comunidad, divulgación y Clínica de IA</h2>
+            <ul class="space-y-2.5 text-sm text-muted">
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Sin facturación comercial ni comisiones de intermediación (<span class="font-mono text-xs text-ink">Art. 4 bis</span>).</span></li>
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Junta Directiva 100 % gratuita, compatible con retribuciones FUO / LOSU (<span class="font-mono text-xs text-ink">Art. 5</span>).</span></li>
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Abierta a personas físicas y jurídicas como socios de número (<span class="font-mono text-xs text-ink">Art. 24</span>).</span></li>
             </ul>
           </div>
 
-          <div class="flow-middle">
-            <div>Identifica la necesidad</div>
-            <svg class="flow-arrow" viewBox="0 0 90 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="0" y="7" width="68" height="8" fill="#e8a33d"/>
-              <polygon points="68,1 90,11 68,21" fill="#e8a33d"/>
-            </svg>
-            <div>Proyecto con financiación</div>
-          </div>
-
-          <div class="stone-card">
-            <div class="card-num">Universidad · Grupos de investigación</div>
-            <h3>Ejecución de proyectos</h3>
-            <ul class="bullet-list">
-              <li>Proyectos con contraprestación económica</li>
-              <li>Contratos de transferencia de los grupos (art. 60 LOSU / FUO)</li>
-              <li>TFG, TFM e innovación docente</li>
-              <li>Cada miembro, como investigador responsable</li>
+          <div class="bg-white border border-border rounded-xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <span class="font-mono text-xs font-semibold text-amberTech">02 / GRUPOS UNIOVI</span>
+              <span class="font-mono text-[11px] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-amberTech">ART. 60 LOSU / FUO</span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-ink">Ejecución de proyectos con presupuesto</h2>
+            <ul class="space-y-2.5 text-sm text-muted">
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Contratación directa entre la entidad solicitante y el grupo investigador competente.</span></li>
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Respeto íntegro a la titularidad previa de UNIOVI sobre códigos y resultados.</span></li>
+              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Cumplimiento obligatorio de RGPD, LOPDGDD y Reglamento (UE) 2024/1689 (AI Act).</span></li>
             </ul>
           </div>
         </div>
-        <p class="bottom-statement">Los proyectos generan actividad de transferencia para la Universidad, sin estructuras nuevas ni comisiones de intermediación.</p>
       </div>
     </section>
 
-    <!-- Estatutos & RRI Essentials -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="grid-2" style="margin-bottom: 1.8rem;">
-          <div class="stone-card">
-            <div class="card-num">Estatutos · Garantías legales</div>
-            <h3>Separación jurídica y protección de PI</h3>
-            <ul class="bullet-list">
-              <li><strong>Gratuidad de la Junta Directiva:</strong> Sin retribución con cargo a LAIA, compatible al 100 % con liderar proyectos FUO / art. 60 LOSU.</li>
-              <li><strong>Propiedad intelectual:</strong> Los desarrollos propios de LAIA van bajo licencia abierta; los previos de UNIOVI respetan íntegramente su titularidad.</li>
-              <li><strong>Cumplimiento normativo:</strong> RGPD, LOPDGDD y Reglamento (UE) 2024/1689 (AI Act), con anonimización verificada en salud.</li>
-              <li><strong>Abierta a personas físicas y jurídicas:</strong> Socios de número con voz y voto, y Entidades Colaboradoras / Socios Protectores.</li>
-            </ul>
-          </div>
+    <!-- Matriz de Asignación (RRI) -->
+    <section class="py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Reglamento de Régimen Interno</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">Matriz de asignación en 4 escenarios</h2>
+        </div>
 
-          <div class="stone-card">
-            <div class="card-num">RRI · Equidad interna</div>
-            <h3>Reglas operativas de reparto</h3>
-            <ul class="bullet-list">
-              <li><strong>Registro Único de Demandas:</strong> Toda solicitud entra en un tablero interno en un máximo de 24 h.</li>
-              <li><strong>Cola de Rotación Ponderada:</strong> Cómputo individual por socio de número para desempatar demandas en frío.</li>
-              <li><strong>Regla de reciprocidad:</strong> Al corriente de cuota y 2 contribuciones anuales al bien común (caso, clínica, taller o TFG/TFM).</li>
-              <li><strong>Comisión de Garantías:</strong> Tres socios por sorteo (excluidos implicados) resuelven discrepancias en máximo 5 días hábiles.</li>
-            </ul>
+        <div class="bg-white border border-border rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-subtle border-b border-border font-mono text-xs text-muted uppercase">
+                  <th class="py-3.5 px-5 font-semibold">Escenario</th>
+                  <th class="py-3.5 px-5 font-semibold">Origen de la demanda</th>
+                  <th class="py-3.5 px-5 font-semibold">Criterio de asignación</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">A. Derecho de origen</td>
+                  <td class="py-4 px-5 text-muted">Cliente aportado por un socio o su red previa (acreditado en 48 h).</td>
+                  <td class="py-4 px-5 text-muted">Prioridad absoluta del socio originador para liderar como IP el contrato FUO/LOSU.</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">B. Demanda en frío <span class="font-mono text-xs text-cobalt">(&le; 30k&euro;)</span></td>
+                  <td class="py-4 px-5 text-muted">Entrada por web, Clínica de IA o buzón general sin socio originador.</td>
+                  <td class="py-4 px-5 text-muted">Convocatoria interna abierta (48–72 h); si concurren varios, consorcio o Cola de Rotación Ponderada individual.</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">C. Macroproyecto <span class="font-mono text-xs text-amberTech">(&gt; 30k&euro;)</span></td>
+                  <td class="py-4 px-5 text-muted">Demanda general de gran presupuesto o multi-área.</td>
+                  <td class="py-4 px-5 text-muted">Consorcio interno multi-grupo obligatorio (si es indivisible o exige único contratista, aplica Escenario B).</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">D. Licitación / Ofertas</td>
+                  <td class="py-4 px-5 text-muted">El cliente exige comparar propuestas técnicas independientes.</td>
+                  <td class="py-4 px-5 text-muted">Concurrencia en igualdad de información garantizada por la Vocalía de Clínica de IA y Retos.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="kicker-emerald">Matriz de asignación (RRI)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Escenario</th>
-                <th>Origen de la demanda</th>
-                <th>Criterio de asignación</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>A. Derecho de origen</strong></td>
-                <td>Cliente aportado por un socio o su red previa (acreditado en 48 h).</td>
-                <td>Prioridad absoluta del socio originador para liderar como IP el contrato FUO/LOSU.</td>
-              </tr>
-              <tr>
-                <td><strong>B. Demanda en frío (&le; 30.000 &euro;)</strong></td>
-                <td>Entrada por web, Clínica de IA o buzón general sin socio originador.</td>
-                <td>Convocatoria interna abierta (48–72 h); si hay varios interesados, consorcio o Cola de Rotación Ponderada (12 meses).</td>
-              </tr>
-              <tr>
-                <td><strong>C. Macroproyecto (&gt; 30.000 &euro;)</strong></td>
-                <td>Demanda general de gran presupuesto o multi-área.</td>
-                <td>Consorcio interno multi-grupo obligatorio (si es indivisible o el cliente exige contratista único, aplica Escenario B).</td>
-              </tr>
-              <tr>
-                <td><strong>D. Licitación o petición de ofertas</strong></td>
-                <td>La entidad externa exige comparar propuestas técnicas independientes.</td>
-                <td>Concurrencia en igualdad de información garantizada por la Vocalía de Clínica de IA y Retos.</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- Acordeones escaneables para detalles clave del RRI -->
+        <div class="grid md:grid-cols-3 gap-4 mt-8">
+          <details class="bg-subtle border border-border rounded-xl p-5 group">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+              <span>Registro Único en 24 h</span>
+              <span class="font-mono text-xs text-cobalt">+</span>
+            </summary>
+            <p class="text-xs text-muted mt-3 leading-relaxed">Toda consulta recibida en web, jornadas o Clínica de IA se anota en un máximo de 24 h en el tablero interno accesible a todos los socios de número.</p>
+          </details>
+
+          <details class="bg-subtle border border-border rounded-xl p-5 group">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+              <span>Regla de reciprocidad (2/año)</span>
+              <span class="font-mono text-xs text-cobalt">+</span>
+            </summary>
+            <p class="text-xs text-muted mt-3 leading-relaxed">Para optar a demandas en frío es necesario estar al corriente de cuota y acreditar 2 contribuciones anuales al bien común (caso, clínica, taller o TFG/TFM).</p>
+          </details>
+
+          <details class="bg-subtle border border-border rounded-xl p-5 group">
+            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+              <span>Comisión de Garantías</span>
+              <span class="font-mono text-xs text-cobalt">+</span>
+            </summary>
+            <p class="text-xs text-muted mt-3 leading-relaxed">Tres socios por sorteo (excluidos implicados y Junta recurrida) resuelven cualquier discrepancia de asignación en un máximo de 5 días hábiles.</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
-      <div><a href="participa.html" style="color: var(--amber); text-decoration: none; font-weight: 700;">Solicitar adhesión o contacto &rarr;</a></div>
+  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div class="flex gap-5 font-mono">
+        <a href="participa.html" class="text-cobalt font-semibold hover:underline">SOLICITAR ADHESIÓN &rarr;</a>
+      </div>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -3,73 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proyectos · LAIA</title>
+  <title>Proyectos — LAIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#F8FAFC',
+            border: '#E2E8F0',
+            cobalt: '#1D4ED8',
+            cobaltDark: '#1E3A8A',
+            amberTech: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">LAIA</span>
-        <span>Laboratorio Abierto de IA</span>
+<body class="bg-subtle text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="capacidades.html">Capacidades</a></li>
-        <li><a href="proyectos.html" class="active">Proyectos</a></li>
-        <li><a href="gobernanza.html">Gobernanza</a></li>
-        <li><a href="participa.html">Participa</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="participa.html" class="btn btn-amber">Clínica de IA / Únete</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
+        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="text-ink font-semibold">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Clínica de IA / Únete</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-semibold text-cobalt py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="kicker-emerald">Escaparate de capacidades · Portafolio demostrativo</div>
-        <h1>Proyectos de IA aplicada y <em>Vibe Coding</em></h1>
-        <p>Muestra representativa de soluciones, prototipos rápidos y desarrollos en ingeniería, salud, industria y gestión. Pulsa en cualquier ficha para ver el detalle completo (Problema → Solución → Resultado medido).</p>
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Portafolio demostrativo</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+          Escaparate de IA aplicada y <em>Vibe Coding</em>
+        </h1>
+        <p class="text-muted mt-3 text-base">
+          Selección representativa de soluciones, prototipos rápidos y capacidades desplegadas en ingeniería, salud, industria y gestión.
+        </p>
       </div>
+
+      <div class="flex flex-wrap gap-2 mb-8" id="filterBar">
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-ink bg-ink text-white transition-colors" data-filter="all">Todos (12)</button>
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors" data-filter="vibe">Vibe Coding y Software</button>
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors" data-filter="auto">Automatización</button>
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors" data-filter="gemelos">Gemelos Digitales</button>
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors" data-filter="salud">Salud y Biomedicina</button>
+        <button class="filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors" data-filter="tramites">Trámites y AI Act</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="projectsGrid"></div>
     </div>
-
-    <section class="section">
-      <div class="container">
-        <div class="filter-bar" id="filterBar">
-          <button class="filter-btn active" data-filter="all">Todos (12)</button>
-          <button class="filter-btn" data-filter="vibe">Vibe Coding y Software Abierto</button>
-          <button class="filter-btn" data-filter="auto">Automatización</button>
-          <button class="filter-btn" data-filter="gemelos">Gemelos Digitales</button>
-          <button class="filter-btn" data-filter="salud">Salud y Biomedicina</button>
-          <button class="filter-btn" data-filter="tramites">Simplificación de Trámites</button>
-        </div>
-
-        <div class="grid-3" id="projectsGrid"></div>
-      </div>
-    </section>
   </main>
 
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
-      <div id="modalTag" class="project-tag"></div>
-      <h3 id="modalTitle" style="color: var(--navy); margin-bottom: 0.9rem;"></h3>
-      <p id="modalProblem" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
-      <p id="modalSolution" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
-      <p id="modalMetric" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
-      <p id="modalStack" style="font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--stone-border); padding-top: 0.75rem; margin-top: 0.75rem;"></p>
+  <!-- Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white border border-border rounded-xl max-w-xl w-full p-6 sm:p-7 relative shadow-xl">
+      <button id="modalClose" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-md border border-border bg-subtle text-ink hover:bg-slate-100 flex items-center justify-center text-lg">&times;</button>
+      <div id="modalTag" class="font-mono text-xs font-semibold text-cobalt mb-2"></div>
+      <h3 id="modalTitle" class="font-display font-bold text-xl text-ink mb-4 pr-8"></h3>
+      <div class="space-y-3 text-sm text-muted">
+        <p id="modalProblem"></p>
+        <p id="modalSolution"></p>
+        <p id="modalMetric"></p>
+      </div>
+      <div id="modalStack" class="font-mono text-xs text-muted border-t border-border pt-4 mt-5"></div>
     </div>
   </div>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
-      <div><a href="participa.html" style="color: var(--amber); text-decoration: none; font-weight: 700;">Proponer un reto en la Clínica de IA &rarr;</a></div>
+  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div class="flex gap-5 font-mono">
+        <a href="participa.html" class="text-cobalt font-semibold hover:underline">PLANTEAR UN RETO &rarr;</a>
+      </div>
     </div>
   </footer>
 
