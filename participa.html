@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Participa · LAIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LAIA</span>
+        <span>Laboratorio Abierto de IA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="capacidades.html">Capacidades</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="gobernanza.html">Gobernanza</a></li>
+        <li><a href="participa.html" class="active">Participa</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="proyectos.html" class="btn btn-amber">Ver proyectos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="kicker-emerald">Contacto y adhesión</div>
+        <h1>Plantea un reto o únete a LAIA</h1>
+        <p>Dos vías directas: orientación técnica inicial para empresas e instituciones en la Clínica de IA, o incorporación de profesorado e investigadores de UNIOVI.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="stone-card">
+            <div class="card-num">EMPRESAS, ADMINISTRACIONES Y ENTIDADES</div>
+            <h3>Solicitar sesión en la Clínica de IA</h3>
+            <p style="margin-bottom: 1rem;">Cuéntanos tu necesidad y te orientamos sobre viabilidad técnica, enfoque y posibles grupos de investigación.</p>
+            <form id="formEmpresa">
+              <div class="form-group">
+                <label for="empNombre">Entidad y persona de contacto</label>
+                <input type="text" id="empNombre" required placeholder="Ej. Empresa Asturiana S.L. · Ana García" />
+              </div>
+              <div class="form-group">
+                <label for="empLinea">Línea de interés</label>
+                <select id="empLinea">
+                  <option>Simplificación de procedimientos</option>
+                  <option>Automatización de procesos</option>
+                  <option>Gemelos digitales</option>
+                  <option>Democratización del software / Vibe Coding</option>
+                  <option>Salud y biomedicina</option>
+                  <option>Entidad Colaboradora / Socio Protector</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="empDesc">Describe brevemente el problema o reto</label>
+                <textarea id="empDesc" required placeholder="Qué proceso quieres mejorar, qué datos tienes y qué resultado buscas..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-emerald" style="width: 100%;">Generar solicitud para Clínica de IA</button>
+              <div class="toast" id="toastEmpresa"></div>
+            </form>
+          </div>
+
+          <div class="stone-card" style="border-top-color: var(--amber);">
+            <div class="card-num" style="color: #b4690e;">PDI E INVESTIGADORES DE UNIOVI</div>
+            <h3>Únete como socio/a investigador</h3>
+            <p style="margin-bottom: 1rem;">Aporta tu primer caso práctico al portafolio y participa en la red de transferencia y prototipado.</p>
+            <form id="formPDI">
+              <div class="form-group">
+                <label for="pdiNombre">Nombre, departamento y grupo de investigación</label>
+                <input type="text" id="pdiNombre" required placeholder="Ej. Prof. Carlos López · Dpto. Informática · Grupo X" />
+              </div>
+              <div class="form-group">
+                <label for="pdiRol">Modalidad de participación</label>
+                <select id="pdiRol">
+                  <option>Socio/a Promotor o de Número (con caso para el portafolio)</option>
+                  <option>Participar en Clínica de IA / Sesiones intensivas</option>
+                  <option>Proponer retos de TFG / TFM abiertos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pdiCaso">Caso real o capacidad técnica que aportas</label>
+                <textarea id="pdiCaso" required placeholder="Breve descripción de tu línea en IA, vibe coding o aplicación real demostrada..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-navy" style="width: 100%;">Generar solicitud de adhesión PDI</button>
+              <div class="toast" id="toastPDI"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="kicker-emerald">Hoja de ruta · Primeros 90 días</div>
+        <div class="grid-3">
+          <div class="stone-card">
+            <div class="card-num">Semanas 1–3</div>
+            <h3>Constitución y portafolio</h3>
+            <p>Acta fundacional y estatutos, inscripción en el Principado, web y portafolio inicial de 10–12 casos.</p>
+          </div>
+          <div class="stone-card">
+            <div class="card-num">Semanas 4–6</div>
+            <h3>Presentación pública</h3>
+            <p>Presentación con demostraciones reales y arranque de tres proyectos iniciales con empresas o instituciones.</p>
+          </div>
+          <div class="navy-card">
+            <div class="card-num">Semanas 7–12</div>
+            <h3>Primeras réplicas</h3>
+            <p>Sesiones intensivas con entidades, convocatoria abierta de retos y balance de impacto a los 90 días.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
+      <div>Impulsada por profesorado e investigadores · Enfoque abierto, medido y responsable</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

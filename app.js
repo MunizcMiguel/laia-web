@@ -9,7 +9,7 @@ const PROJECTS = [
     problem: "Un laboratorio de ensayos gestionaba sus registros en hojas de cálculo dispersas con errores de transcripción frecuentes.",
     solution: "Sesión intensiva de vibe coding asistido por IA para generar una app web ligera con validación automática, trazabilidad y exportación CSV/PDF.",
     metric: "Prototipo operativo en 48 h · -65 % tiempo de registro diario",
-    stack: "Vibe Coding (LLM + React/HTML) · Base de datos local · Licencia abierta",
+    stack: "Vibe Coding (LLM + HTML/JS) · Base de datos local · Licencia abierta",
     area: "Línea 04 · Democratización"
   },
   {
@@ -163,13 +163,12 @@ const modal = document.getElementById("projectModal");
 const modalClose = document.getElementById("modalClose");
 
 function renderProjects(filter = "all") {
+  if (!grid) return;
   const list = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
   grid.innerHTML = list.map(p => `
-    <article class="project-card">
+    <article class="project-card ${p.isVibe ? "is-vibe" : ""}">
       <div>
-        <div class="project-meta">
-          <span class="project-tag ${p.isVibe ? "vibe" : ""}">${p.tag}</span>
-        </div>
+        <div class="project-tag">${p.tag}</div>
         <h4>${p.title}</h4>
         <p>${p.summary}</p>
       </div>
@@ -185,51 +184,59 @@ function renderProjects(filter = "all") {
 }
 
 window.openProject = function(id) {
+  if (!modal) return;
   const p = PROJECTS.find(item => item.id === id);
   if (!p) return;
-  const tagEl = document.getElementById("modalTag");
-  tagEl.textContent = p.tag;
-  tagEl.className = "project-tag" + (p.isVibe ? " vibe" : "");
+  document.getElementById("modalTag").textContent = p.tag;
   document.getElementById("modalTitle").textContent = p.title;
-  document.getElementById("modalProblem").innerHTML = "<strong>1. Problema:</strong> " + p.problem;
-  document.getElementById("modalSolution").innerHTML = "<strong>2. Solución:</strong> " + p.solution;
-  document.getElementById("modalMetric").innerHTML = "<strong>3. Resultado medido:</strong> " + p.metric;
+  document.getElementById("modalProblem").innerHTML = "<strong>1 · Problema:</strong> " + p.problem;
+  document.getElementById("modalSolution").innerHTML = "<strong>2 · Solución:</strong> " + p.solution;
+  document.getElementById("modalMetric").innerHTML = "<strong>3 · Resultado medido:</strong> " + p.metric;
   document.getElementById("modalStack").innerHTML = "<strong>Enfoque / Stack:</strong> " + p.stack + " · <em>" + p.area + "</em>";
   modal.classList.add("open");
 };
 
-modalClose.addEventListener("click", () => modal.classList.remove("open"));
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("open");
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") modal.classList.remove("open");
-});
+if (modalClose && modal) {
+  modalClose.addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") modal.classList.remove("open");
+  });
+}
 
-filterBar.addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter-btn");
-  if (!btn) return;
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  renderProjects(btn.dataset.filter);
-});
+if (filterBar) {
+  filterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProjects(btn.dataset.filter);
+  });
+  renderProjects();
+}
 
-document.getElementById("formEmpresa").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const nombre = document.getElementById("empNombre").value.trim();
-  const linea = document.getElementById("empLinea").value;
-  const toast = document.getElementById("toastEmpresa");
-  toast.style.display = "block";
-  toast.innerHTML = `<strong>Solicitud preparada para ${nombre}</strong> (${linea}). En producción se registrará en el Registro Único de Demandas de la Clínica de IA en menos de 24 h.`;
-});
+const formEmpresa = document.getElementById("formEmpresa");
+if (formEmpresa) {
+  formEmpresa.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById("empNombre").value.trim();
+    const linea = document.getElementById("empLinea").value;
+    const toast = document.getElementById("toastEmpresa");
+    toast.style.display = "block";
+    toast.innerHTML = `<strong>Solicitud preparada para ${nombre}</strong> (${linea}). Se registrará en el Registro Único de Demandas de la Clínica de IA en menos de 24 h.`;
+  });
+}
 
-document.getElementById("formPDI").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const nombre = document.getElementById("pdiNombre").value.trim();
-  const rol = document.getElementById("pdiRol").value;
-  const toast = document.getElementById("toastPDI");
-  toast.style.display = "block";
-  toast.innerHTML = `<strong>Adhesión registrada para ${nombre}</strong> (${rol}). Se remitirá ficha de capacidades y estatutos para su alta en la Junta Directiva.`;
-});
-
-renderProjects();
+const formPDI = document.getElementById("formPDI");
+if (formPDI) {
+  formPDI.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById("pdiNombre").value.trim();
+    const rol = document.getElementById("pdiRol").value;
+    const toast = document.getElementById("toastPDI");
+    toast.style.display = "block";
+    toast.innerHTML = `<strong>Adhesión registrada para ${nombre}</strong> (${rol}). Se remitirá ficha de capacidades y estatutos para su alta en la Junta Directiva.`;
+  });
+}

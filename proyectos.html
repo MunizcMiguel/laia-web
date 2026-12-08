@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyectos · LAIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LAIA</span>
+        <span>Laboratorio Abierto de IA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="capacidades.html">Capacidades</a></li>
+        <li><a href="proyectos.html" class="active">Proyectos</a></li>
+        <li><a href="gobernanza.html">Gobernanza</a></li>
+        <li><a href="participa.html">Participa</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="participa.html" class="btn btn-amber">Clínica de IA / Únete</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="kicker-emerald">Escaparate de capacidades · Portafolio demostrativo</div>
+        <h1>Proyectos de IA aplicada y <em>Vibe Coding</em></h1>
+        <p>Muestra representativa de soluciones, prototipos rápidos y desarrollos en ingeniería, salud, industria y gestión. Pulsa en cualquier ficha para ver el detalle completo (Problema → Solución → Resultado medido).</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">Todos (12)</button>
+          <button class="filter-btn" data-filter="vibe">Vibe Coding y Software Abierto</button>
+          <button class="filter-btn" data-filter="auto">Automatización</button>
+          <button class="filter-btn" data-filter="gemelos">Gemelos Digitales</button>
+          <button class="filter-btn" data-filter="salud">Salud y Biomedicina</button>
+          <button class="filter-btn" data-filter="tramites">Simplificación de Trámites</button>
+        </div>
+
+        <div class="grid-3" id="projectsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <div id="modalTag" class="project-tag"></div>
+      <h3 id="modalTitle" style="color: var(--navy); margin-bottom: 0.9rem;"></h3>
+      <p id="modalProblem" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
+      <p id="modalSolution" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
+      <p id="modalMetric" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
+      <p id="modalStack" style="font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--stone-border); padding-top: 0.75rem; margin-top: 0.75rem;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>LAIA · Laboratorio Abierto de IA</strong> · Principado de Asturias · Ley Orgánica 1/2002</div>
+      <div><a href="participa.html" style="color: var(--amber); text-decoration: none; font-weight: 700;">Proponer un reto en la Clínica de IA &rarr;</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
