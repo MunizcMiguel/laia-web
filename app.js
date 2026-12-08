@@ -11,9 +11,6 @@ if (mobileMenuBtn && mobileMenu) {
 const phaseCarousel = document.getElementById("phaseCarousel");
 if (phaseCarousel) {
   const slides = phaseCarousel.querySelectorAll(".phase-slide");
-  const dots = phaseCarousel.querySelectorAll(".phase-dot");
-  const prevBtn = document.getElementById("phasePrev");
-  const nextBtn = document.getElementById("phaseNext");
   let currentPhase = 0;
   let timerId = null;
 
@@ -21,12 +18,6 @@ if (phaseCarousel) {
     currentPhase = (index + slides.length) % slides.length;
     slides.forEach((s, i) => {
       s.classList.toggle("hidden", i !== currentPhase);
-    });
-    dots.forEach((d, i) => {
-      d.className =
-        i === currentPhase
-          ? "phase-dot px-2.5 py-1 rounded font-mono text-xs font-semibold bg-navy text-white transition-colors"
-          : "phase-dot px-2.5 py-1 rounded font-mono text-xs font-semibold bg-stone text-muted hover:text-navy transition-colors";
     });
   }
 
@@ -42,26 +33,10 @@ if (phaseCarousel) {
     }
   }
 
-  dots.forEach((d) => {
-    d.addEventListener("click", () => {
-      showPhase(Number(d.dataset.phase));
-      startAuto();
-    });
+  phaseCarousel.addEventListener("click", () => {
+    showPhase(currentPhase + 1);
+    startAuto();
   });
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      showPhase(currentPhase - 1);
-      startAuto();
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      showPhase(currentPhase + 1);
-      startAuto();
-    });
-  }
-
   phaseCarousel.addEventListener("mouseenter", stopAuto);
   phaseCarousel.addEventListener("mouseleave", startAuto);
   showPhase(0);
