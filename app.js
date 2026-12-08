@@ -16,13 +16,13 @@ window.switchRole = function (role) {
   if (!tabEmp || !tabPdi || !panelEmp || !panelPdi) return;
 
   if (role === "empresas") {
-    tabEmp.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-ink text-white transition-all";
-    tabPdi.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-md text-muted hover:text-ink transition-all";
+    tabEmp.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-navy text-white transition-all";
+    tabPdi.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded text-muted hover:text-navy transition-all";
     panelEmp.classList.remove("hidden");
     panelPdi.classList.add("hidden");
   } else {
-    tabPdi.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-ink text-white transition-all";
-    tabEmp.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded-md text-muted hover:text-ink transition-all";
+    tabPdi.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-navy text-white transition-all";
+    tabEmp.className = "px-4 py-2 text-xs sm:text-sm font-semibold rounded text-muted hover:text-navy transition-all";
     panelPdi.classList.remove("hidden");
     panelEmp.classList.add("hidden");
   }
@@ -211,20 +211,20 @@ function renderProjects(filter = "all") {
   grid.innerHTML = list
     .map(
       (p) => `
-    <article class="bg-white border border-border rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <article class="bg-stone border border-stoneBorder border-t-[3px] ${p.isVibe ? "border-t-amber" : "border-t-emerald"} rounded-lg p-6 flex flex-col justify-between hover:border-navy/40 transition-colors">
       <div>
         <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="font-mono text-[11px] font-semibold ${p.isVibe ? "text-amberTech" : "text-cobalt"}">${p.code}</span>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-border text-muted">${p.isVibe ? "Vibe Coding" : "IA Aplicada"}</span>
+          <span class="font-mono text-[11px] font-semibold ${p.isVibe ? "text-amberDark" : "text-emerald"}">${p.code}</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-cream border border-stoneBorder text-muted">${p.isVibe ? "Vibe Coding" : "IA Aplicada"}</span>
         </div>
-        <h3 class="font-display font-bold text-base text-ink leading-snug">${p.title}</h3>
+        <h3 class="font-display font-bold text-base text-navy leading-snug">${p.title}</h3>
         <p class="text-sm text-muted mt-2 leading-relaxed">${p.summary}</p>
       </div>
-      <div class="mt-5 pt-4 border-t border-border">
-        <div class="font-mono text-xs text-ink bg-subtle border border-border rounded px-2.5 py-1.5 mb-3">${p.metric}</div>
+      <div class="mt-5 pt-4 border-t border-stoneBorder">
+        <div class="font-mono text-xs text-navy bg-cream border border-stoneBorder rounded px-2.5 py-1.5 mb-3">${p.metric}</div>
         <div class="flex items-center justify-between text-xs text-muted">
           <span>${p.area}</span>
-          <button onclick="openProject(${p.id})" class="font-semibold text-cobalt hover:text-cobaltDark">Ver ficha &rarr;</button>
+          <button onclick="openProject(${p.id})" class="font-semibold text-emerald hover:underline">Ver ficha &rarr;</button>
         </div>
       </div>
     </article>
@@ -239,10 +239,10 @@ window.openProject = function (id) {
   if (!p) return;
   document.getElementById("modalTag").textContent = p.code + " · " + p.tag;
   document.getElementById("modalTitle").textContent = p.title;
-  document.getElementById("modalProblem").innerHTML = "<strong class='text-ink'>1. Problema:</strong> " + p.problem;
-  document.getElementById("modalSolution").innerHTML = "<strong class='text-ink'>2. Solución:</strong> " + p.solution;
-  document.getElementById("modalMetric").innerHTML = "<strong class='text-ink'>3. Resultado medido:</strong> " + p.metric;
-  document.getElementById("modalStack").innerHTML = "<strong class='text-ink'>Stack / Enfoque:</strong> " + p.stack + " · <em>" + p.area + "</em>";
+  document.getElementById("modalProblem").innerHTML = "<strong class='text-navy'>1 · Problema:</strong> " + p.problem;
+  document.getElementById("modalSolution").innerHTML = "<strong class='text-navy'>2 · Solución:</strong> " + p.solution;
+  document.getElementById("modalMetric").innerHTML = "<strong class='text-navy'>3 · Resultado medido:</strong> " + p.metric;
+  document.getElementById("modalStack").innerHTML = "<strong class='text-navy'>Stack / Enfoque:</strong> " + p.stack + " · <em>" + p.area + "</em>";
   modal.classList.remove("hidden");
   modal.classList.add("flex");
 };
@@ -271,9 +271,9 @@ if (filterBar) {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
     document.querySelectorAll(".filter-btn").forEach((b) => {
-      b.className = "filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-border bg-white text-muted hover:text-ink transition-colors";
+      b.className = "filter-btn px-3.5 py-1.5 text-xs font-semibold rounded border border-stoneBorder bg-stone text-muted hover:text-navy transition-colors";
     });
-    btn.className = "filter-btn px-3.5 py-1.5 text-xs font-semibold rounded-md border border-ink bg-ink text-white transition-colors";
+    btn.className = "filter-btn px-3.5 py-1.5 text-xs font-semibold rounded border border-navy bg-navy text-white transition-colors";
     renderProjects(btn.dataset.filter);
   });
   renderProjects();

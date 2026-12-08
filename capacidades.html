@@ -18,57 +18,58 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            ink: '#0F172A',
-            muted: '#475569',
-            subtle: '#F8FAFC',
-            border: '#E2E8F0',
-            cobalt: '#1D4ED8',
-            cobaltDark: '#1E3A8A',
-            amberTech: '#B45309',
+            navy: '#0F2A3F',
+            cream: '#F6F5F0',
+            stone: '#ECEAE3',
+            stoneBorder: '#DDD9CF',
+            emerald: '#188B66',
+            amber: '#E8A33D',
+            amberDark: '#B4690E',
+            muted: '#4A5562',
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-white text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-cream text-navy antialiased selection:bg-amber/30 selection:text-navy min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <span class="w-8 h-8 rounded bg-white/10 border border-amber/50 text-amber font-display font-bold text-sm flex items-center justify-center tracking-tight">L·A</span>
         <div class="leading-tight">
-          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
-          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+          <span class="font-display font-bold text-white tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-slate-300 hidden sm:block">Laboratorio Abierto de IA</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
-        <a href="capacidades.html" class="text-ink font-semibold">Capacidades</a>
-        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
-        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="capacidades.html" class="text-amber font-semibold">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-white transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-white transition-colors">Gobernanza y RRI</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Clínica de IA / Únete</a>
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">Clínica de IA / Únete</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-white border border-white/20 rounded hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
-      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
-      <a href="capacidades.html" class="block text-sm font-semibold text-cobalt py-1">Capacidades y formatos</a>
-      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
-      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
-      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-white/10 bg-navy px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-slate-200 py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-semibold text-amber py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-slate-200 py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-slate-200 py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-emerald py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
   <main class="flex-1">
-    <section class="py-12 sm:py-16 border-b border-border bg-subtle">
+    <section class="py-12 sm:py-16 border-b border-stoneBorder">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Líneas de trabajo</span>
-        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Líneas de trabajo</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-1 tracking-tight">
           Cinco líneas técnicas y un eje transversal obligatorio
         </h1>
         <p class="text-muted mt-3 max-w-2xl text-base">
@@ -76,33 +77,33 @@
         </p>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
-            <span class="font-mono text-xs text-cobalt font-semibold">01 / PROCEDIMIENTOS</span>
-            <h2 class="font-display font-bold text-lg text-ink mt-2">Simplificación administrativa</h2>
+          <div class="p-6 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <span class="font-mono text-xs text-emerald font-semibold">01 / PROCEDIMIENTOS</span>
+            <h2 class="font-display font-bold text-lg text-navy mt-2">Simplificación administrativa</h2>
             <p class="text-sm text-muted mt-2 leading-relaxed">Trámites, triaje documental inteligente, apoyo a licitaciones y gestión ágil en empresas e instituciones públicas.</p>
           </div>
-          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
-            <span class="font-mono text-xs text-cobalt font-semibold">02 / INDUSTRIA</span>
-            <h2 class="font-display font-bold text-lg text-ink mt-2">Automatización de procesos</h2>
+          <div class="p-6 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <span class="font-mono text-xs text-emerald font-semibold">02 / INDUSTRIA</span>
+            <h2 class="font-display font-bold text-lg text-navy mt-2">Automatización de procesos</h2>
             <p class="text-sm text-muted mt-2 leading-relaxed">Visión artificial en línea, mantenimiento predictivo y automatización operativa en planta, laboratorios y servicios.</p>
           </div>
-          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
-            <span class="font-mono text-xs text-cobalt font-semibold">03 / SIMULACIÓN</span>
-            <h2 class="font-display font-bold text-lg text-ink mt-2">Gemelos digitales</h2>
+          <div class="p-6 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <span class="font-mono text-xs text-emerald font-semibold">03 / SIMULACIÓN</span>
+            <h2 class="font-display font-bold text-lg text-navy mt-2">Gemelos digitales</h2>
             <p class="text-sm text-muted mt-2 leading-relaxed">Modelización predictiva y simulación para industria, eficiencia energética, edificios, infraestructuras y territorio.</p>
           </div>
-          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
-            <span class="font-mono text-xs text-amberTech font-semibold">04 / VIBE CODING</span>
-            <h2 class="font-display font-bold text-lg text-ink mt-2">Democratización del software</h2>
+          <div class="p-6 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <span class="font-mono text-xs text-amberDark font-semibold">04 / VIBE CODING</span>
+            <h2 class="font-display font-bold text-lg text-navy mt-2">Democratización del software</h2>
             <p class="text-sm text-muted mt-2 leading-relaxed">Herramientas abiertas y metodologías de <em>vibe coding</em> para que personal no programador cree y adapte sus propias soluciones.</p>
           </div>
-          <div class="p-6 bg-white border border-border rounded-xl hover:border-slate-300 transition-colors">
-            <span class="font-mono text-xs text-cobalt font-semibold">05 / BIOMEDICINA</span>
-            <h2 class="font-display font-bold text-lg text-ink mt-2">Salud y accesibilidad</h2>
+          <div class="p-6 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <span class="font-mono text-xs text-emerald font-semibold">05 / BIOMEDICINA</span>
+            <h2 class="font-display font-bold text-lg text-navy mt-2">Salud y accesibilidad</h2>
             <p class="text-sm text-muted mt-2 leading-relaxed">Apoyo al diagnóstico clínico, gestión sanitaria, análisis de señal biomédica y herramientas accesibles para entidades sociales.</p>
           </div>
-          <div class="p-6 bg-ink text-white border border-ink rounded-xl">
-            <span class="font-mono text-xs text-amber-400 font-semibold">TRANSVERSAL / AI ACT</span>
+          <div class="p-6 bg-navy text-white border border-navy border-t-[3px] border-t-amber rounded-lg">
+            <span class="font-mono text-xs text-amber font-semibold">TRANSVERSAL / AI ACT</span>
             <h2 class="font-display font-bold text-lg text-white mt-2">IA responsable y cumplimiento</h2>
             <p class="text-sm text-slate-300 mt-2 leading-relaxed">Privacidad desde el diseño, anonimización verificada, mitigación de sesgos, explicabilidad y cumplimiento del RGPD y Reglamento (UE) 2024/1689.</p>
           </div>
@@ -113,34 +114,34 @@
     <section class="py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-10">
-          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Formatos de actividad</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">Cinco vías prácticas de transferencia</h2>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Formatos de actividad</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy mt-1 tracking-tight">Cinco vías prácticas de transferencia</h2>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="p-5 bg-subtle border border-border rounded-xl">
-            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F01</div>
-            <h3 class="font-display font-bold text-sm text-ink">Portafolio de casos</h3>
+          <div class="p-5 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <div class="font-mono text-xs text-emerald font-semibold mb-2">F01</div>
+            <h3 class="font-display font-bold text-sm text-navy">Portafolio de casos</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Aplicaciones reales documentadas con problema, solución y métrica.</p>
           </div>
-          <div class="p-5 bg-subtle border border-border rounded-xl">
-            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F02</div>
-            <h3 class="font-display font-bold text-sm text-ink">Clínica de IA</h3>
+          <div class="p-5 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <div class="font-mono text-xs text-emerald font-semibold mb-2">F02</div>
+            <h3 class="font-display font-bold text-sm text-navy">Clínica de IA</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Orientación inicial ante problemas planteados por empresas o concejos.</p>
           </div>
-          <div class="p-5 bg-subtle border border-border rounded-xl">
-            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F03</div>
-            <h3 class="font-display font-bold text-sm text-ink">Sesiones intensivas</h3>
+          <div class="p-5 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <div class="font-mono text-xs text-emerald font-semibold mb-2">F03</div>
+            <h3 class="font-display font-bold text-sm text-navy">Sesiones intensivas</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Co-creación rápida de prototipos entre PDI, estudiantes y entidad.</p>
           </div>
-          <div class="p-5 bg-subtle border border-border rounded-xl">
-            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F04</div>
-            <h3 class="font-display font-bold text-sm text-ink">Materiales abiertos</h3>
+          <div class="p-5 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <div class="font-mono text-xs text-emerald font-semibold mb-2">F04</div>
+            <h3 class="font-display font-bold text-sm text-navy">Materiales abiertos</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Código, plantillas y guías bajo licencia abierta para réplica autónoma.</p>
           </div>
-          <div class="p-5 bg-subtle border border-border rounded-xl">
-            <div class="font-mono text-xs text-cobalt font-semibold mb-2">F05</div>
-            <h3 class="font-display font-bold text-sm text-ink">Formación de referentes</h3>
+          <div class="p-5 bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg">
+            <div class="font-mono text-xs text-emerald font-semibold mb-2">F05</div>
+            <h3 class="font-display font-bold text-sm text-navy">Formación de referentes</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Capacitación de personal interno para extender soluciones en su entidad.</p>
           </div>
         </div>
@@ -148,11 +149,11 @@
     </section>
   </main>
 
-  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+  <footer class="border-t border-stoneBorder bg-navy text-slate-300 py-7 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div><span class="font-display font-bold text-white">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
       <div class="flex gap-5 font-mono">
-        <a href="proyectos.html" class="text-cobalt font-semibold hover:underline">VER PROYECTOS &rarr;</a>
+        <a href="proyectos.html" class="text-amber font-semibold hover:underline">VER PROYECTOS &rarr;</a>
       </div>
     </div>
   </footer>

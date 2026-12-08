@@ -18,130 +18,129 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            ink: '#0F172A',
-            muted: '#475569',
-            subtle: '#F8FAFC',
-            border: '#E2E8F0',
-            cobalt: '#1D4ED8',
-            cobaltDark: '#1E3A8A',
-            amberTech: '#B45309',
+            navy: '#0F2A3F',
+            cream: '#F6F5F0',
+            stone: '#ECEAE3',
+            stoneBorder: '#DDD9CF',
+            emerald: '#188B66',
+            amber: '#E8A33D',
+            amberDark: '#B4690E',
+            muted: '#4A5562',
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-white text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-cream text-navy antialiased selection:bg-amber/30 selection:text-navy min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <span class="w-8 h-8 rounded bg-white/10 border border-amber/50 text-amber font-display font-bold text-sm flex items-center justify-center tracking-tight">L·A</span>
         <div class="leading-tight">
-          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
-          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+          <span class="font-display font-bold text-white tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-slate-300 hidden sm:block">Laboratorio Abierto de IA</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
-        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
-        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
-        <a href="gobernanza.html" class="text-ink font-semibold">Gobernanza y RRI</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="capacidades.html" class="hover:text-white transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-white transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="text-amber font-semibold">Gobernanza y RRI</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Clínica de IA / Únete</a>
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">Clínica de IA / Únete</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-white border border-white/20 rounded hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
-      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
-      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
-      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
-      <a href="gobernanza.html" class="block text-sm font-semibold text-cobalt py-1">Gobernanza y RRI</a>
-      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-white/10 bg-navy px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-slate-200 py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-slate-200 py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-slate-200 py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-semibold text-amber py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-emerald py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
   <main class="flex-1">
-    <section class="py-12 sm:py-16 border-b border-border bg-subtle">
+    <section class="py-12 sm:py-16 border-b border-stoneBorder">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Estatutos y Reglamento Interno</span>
-        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Modelo de funcionamiento · Estatutos y RRI</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-1 tracking-tight">
           La asociación coordina; la Universidad canaliza los proyectos
         </h1>
         <p class="text-muted mt-3 max-w-2xl text-base">
           Arquitectura jurídica diseñada para proteger la incompatibilidad del PDI, respetar la propiedad intelectual de UNIOVI y repartir oportunidades con trazabilidad.
         </p>
 
-        <!-- Separación limpia en 2 tarjetas Bento -->
         <div class="grid md:grid-cols-2 gap-6 mt-10">
-          <div class="bg-white border border-border rounded-xl p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-border pb-3">
-              <span class="font-mono text-xs font-semibold text-cobalt">01 / ASOCIACIÓN LAIA</span>
-              <span class="font-mono text-[11px] bg-subtle border border-border px-2 py-0.5 rounded text-muted">SIN ÁNIMO DE LUCRO</span>
+          <div class="bg-navy text-white border border-navy border-t-[3px] border-t-amber rounded-lg p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <span class="font-mono text-xs font-semibold text-amber">01 / ASOCIACIÓN LAIA</span>
+              <span class="font-mono text-[11px] bg-white/10 px-2 py-0.5 rounded text-slate-200">SIN ÁNIMO DE LUCRO</span>
             </div>
-            <h2 class="font-display font-bold text-lg text-ink">Comunidad, divulgación y Clínica de IA</h2>
-            <ul class="space-y-2.5 text-sm text-muted">
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Sin facturación comercial ni comisiones de intermediación (<span class="font-mono text-xs text-ink">Art. 4 bis</span>).</span></li>
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Junta Directiva 100 % gratuita, compatible con retribuciones FUO / LOSU (<span class="font-mono text-xs text-ink">Art. 5</span>).</span></li>
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Abierta a personas físicas y jurídicas como socios de número (<span class="font-mono text-xs text-ink">Art. 24</span>).</span></li>
+            <h2 class="font-display font-bold text-lg text-white">Comunidad, divulgación y Clínica de IA</h2>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex gap-2"><span class="text-amber font-bold">&#10003;</span><span>Sin facturación comercial ni comisiones de intermediación (<span class="font-mono text-xs text-white">Art. 4 bis</span>).</span></li>
+              <li class="flex gap-2"><span class="text-amber font-bold">&#10003;</span><span>Junta Directiva 100 % gratuita, compatible con retribuciones FUO / LOSU (<span class="font-mono text-xs text-white">Art. 5</span>).</span></li>
+              <li class="flex gap-2"><span class="text-amber font-bold">&#10003;</span><span>Abierta a personas físicas y jurídicas como socios de número (<span class="font-mono text-xs text-white">Art. 24</span>).</span></li>
             </ul>
           </div>
 
-          <div class="bg-white border border-border rounded-xl p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-border pb-3">
-              <span class="font-mono text-xs font-semibold text-amberTech">02 / GRUPOS UNIOVI</span>
-              <span class="font-mono text-[11px] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-amberTech">ART. 60 LOSU / FUO</span>
+          <div class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-stoneBorder pb-3">
+              <span class="font-mono text-xs font-semibold text-emerald">02 / GRUPOS UNIOVI</span>
+              <span class="font-mono text-[11px] bg-cream border border-stoneBorder px-2 py-0.5 rounded text-navy">ART. 60 LOSU / FUO</span>
             </div>
-            <h2 class="font-display font-bold text-lg text-ink">Ejecución de proyectos con presupuesto</h2>
+            <h2 class="font-display font-bold text-lg text-navy">Ejecución de proyectos con presupuesto</h2>
             <ul class="space-y-2.5 text-sm text-muted">
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Contratación directa entre la entidad solicitante y el grupo investigador competente.</span></li>
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Respeto íntegro a la titularidad previa de UNIOVI sobre códigos y resultados.</span></li>
-              <li class="flex gap-2"><span class="text-cobalt font-bold">&#10003;</span><span>Cumplimiento obligatorio de RGPD, LOPDGDD y Reglamento (UE) 2024/1689 (AI Act).</span></li>
+              <li class="flex gap-2"><span class="text-emerald font-bold">&#10003;</span><span>Contratación directa entre la entidad solicitante y el grupo investigador competente.</span></li>
+              <li class="flex gap-2"><span class="text-emerald font-bold">&#10003;</span><span>Respeto íntegro a la titularidad previa de UNIOVI sobre códigos y resultados.</span></li>
+              <li class="flex gap-2"><span class="text-emerald font-bold">&#10003;</span><span>Cumplimiento obligatorio de RGPD, LOPDGDD y Reglamento (UE) 2024/1689 (AI Act).</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Matriz de Asignación (RRI) -->
     <section class="py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-8">
-          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Reglamento de Régimen Interno</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">Matriz de asignación en 4 escenarios</h2>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Reglamento de Régimen Interno</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy mt-1 tracking-tight">Matriz de asignación en 4 escenarios</h2>
         </div>
 
-        <div class="bg-white border border-border rounded-xl overflow-hidden">
+        <div class="bg-white border border-stoneBorder rounded-lg overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="bg-subtle border-b border-border font-mono text-xs text-muted uppercase">
+                <tr class="bg-navy text-white font-mono text-xs uppercase">
                   <th class="py-3.5 px-5 font-semibold">Escenario</th>
                   <th class="py-3.5 px-5 font-semibold">Origen de la demanda</th>
                   <th class="py-3.5 px-5 font-semibold">Criterio de asignación</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-border">
+              <tbody class="divide-y divide-stoneBorder">
                 <tr>
-                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">A. Derecho de origen</td>
+                  <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">A. Derecho de origen</td>
                   <td class="py-4 px-5 text-muted">Cliente aportado por un socio o su red previa (acreditado en 48 h).</td>
                   <td class="py-4 px-5 text-muted">Prioridad absoluta del socio originador para liderar como IP el contrato FUO/LOSU.</td>
                 </tr>
-                <tr>
-                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">B. Demanda en frío <span class="font-mono text-xs text-cobalt">(&le; 30k&euro;)</span></td>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">B. Demanda en frío <span class="font-mono text-xs text-emerald">(&le; 30k&euro;)</span></td>
                   <td class="py-4 px-5 text-muted">Entrada por web, Clínica de IA o buzón general sin socio originador.</td>
                   <td class="py-4 px-5 text-muted">Convocatoria interna abierta (48–72 h); si concurren varios, consorcio o Cola de Rotación Ponderada individual.</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">C. Macroproyecto <span class="font-mono text-xs text-amberTech">(&gt; 30k&euro;)</span></td>
+                  <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">C. Macroproyecto <span class="font-mono text-xs text-amberDark">(&gt; 30k&euro;)</span></td>
                   <td class="py-4 px-5 text-muted">Demanda general de gran presupuesto o multi-área.</td>
                   <td class="py-4 px-5 text-muted">Consorcio interno multi-grupo obligatorio (si es indivisible o exige único contratista, aplica Escenario B).</td>
                 </tr>
-                <tr>
-                  <td class="py-4 px-5 font-semibold text-ink whitespace-nowrap">D. Licitación / Ofertas</td>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">D. Licitación / Ofertas</td>
                   <td class="py-4 px-5 text-muted">El cliente exige comparar propuestas técnicas independientes.</td>
                   <td class="py-4 px-5 text-muted">Concurrencia en igualdad de información garantizada por la Vocalía de Clínica de IA y Retos.</td>
                 </tr>
@@ -150,28 +149,27 @@
           </div>
         </div>
 
-        <!-- Acordeones escaneables para detalles clave del RRI -->
         <div class="grid md:grid-cols-3 gap-4 mt-8">
-          <details class="bg-subtle border border-border rounded-xl p-5 group">
-            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+          <details class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-5">
+            <summary class="font-display font-bold text-sm text-navy cursor-pointer list-none flex justify-between items-center">
               <span>Registro Único en 24 h</span>
-              <span class="font-mono text-xs text-cobalt">+</span>
+              <span class="font-mono text-xs text-emerald">+</span>
             </summary>
             <p class="text-xs text-muted mt-3 leading-relaxed">Toda consulta recibida en web, jornadas o Clínica de IA se anota en un máximo de 24 h en el tablero interno accesible a todos los socios de número.</p>
           </details>
 
-          <details class="bg-subtle border border-border rounded-xl p-5 group">
-            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+          <details class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-5">
+            <summary class="font-display font-bold text-sm text-navy cursor-pointer list-none flex justify-between items-center">
               <span>Regla de reciprocidad (2/año)</span>
-              <span class="font-mono text-xs text-cobalt">+</span>
+              <span class="font-mono text-xs text-emerald">+</span>
             </summary>
             <p class="text-xs text-muted mt-3 leading-relaxed">Para optar a demandas en frío es necesario estar al corriente de cuota y acreditar 2 contribuciones anuales al bien común (caso, clínica, taller o TFG/TFM).</p>
           </details>
 
-          <details class="bg-subtle border border-border rounded-xl p-5 group">
-            <summary class="font-display font-bold text-sm text-ink cursor-pointer list-none flex justify-between items-center">
+          <details class="bg-stone border border-stoneBorder border-t-[3px] border-t-amber rounded-lg p-5">
+            <summary class="font-display font-bold text-sm text-navy cursor-pointer list-none flex justify-between items-center">
               <span>Comisión de Garantías</span>
-              <span class="font-mono text-xs text-cobalt">+</span>
+              <span class="font-mono text-xs text-amberDark">+</span>
             </summary>
             <p class="text-xs text-muted mt-3 leading-relaxed">Tres socios por sorteo (excluidos implicados y Junta recurrida) resuelven cualquier discrepancia de asignación en un máximo de 5 días hábiles.</p>
           </details>
@@ -180,11 +178,11 @@
     </section>
   </main>
 
-  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+  <footer class="border-t border-stoneBorder bg-navy text-slate-300 py-7 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div><span class="font-display font-bold text-white">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
       <div class="flex gap-5 font-mono">
-        <a href="participa.html" class="text-cobalt font-semibold hover:underline">SOLICITAR ADHESIÓN &rarr;</a>
+        <a href="participa.html" class="text-amber font-semibold hover:underline">SOLICITAR ADHESIÓN &rarr;</a>
       </div>
     </div>
   </footer>

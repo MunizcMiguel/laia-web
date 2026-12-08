@@ -19,53 +19,55 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            ink: '#0F172A',
-            muted: '#475569',
-            subtle: '#F8FAFC',
-            border: '#E2E8F0',
-            cobalt: '#1D4ED8',
-            cobaltDark: '#1E3A8A',
-            amberTech: '#B45309',
+            navy: '#0F2A3F',
+            navyDeep: '#0B2031',
+            cream: '#F6F5F0',
+            stone: '#ECEAE3',
+            stoneBorder: '#DDD9CF',
+            emerald: '#188B66',
+            amber: '#E8A33D',
+            amberDark: '#B4690E',
+            muted: '#4A5562',
           }
         }
       }
     }
   </script>
   <style>
-    body { background-color: #FFFFFF; color: #0F172A; -webkit-font-smoothing: antialiased; }
-    .grid-bg {
+    body { background-color: #F6F5F0; color: #0F2A3F; -webkit-font-smoothing: antialiased; }
+    .grid-bg-dark {
       background-size: 32px 32px;
       background-image:
-        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     }
   </style>
 </head>
-<body class="selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="selection:bg-amber/30 selection:text-navy min-h-screen flex flex-col">
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <span class="w-8 h-8 rounded bg-white/10 border border-amber/50 text-amber font-display font-bold text-sm flex items-center justify-center tracking-tight">L·A</span>
         <div class="leading-tight">
-          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
-          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+          <span class="font-display font-bold text-white tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-slate-300 hidden sm:block">Laboratorio Abierto de IA</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-        <a href="index.html" class="text-ink font-semibold">Inicio</a>
-        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
-        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
-        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="text-amber font-semibold">Inicio</a>
+        <a href="capacidades.html" class="hover:text-white transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-white transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-white transition-colors">Gobernanza y RRI</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">
+        <a href="participa.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">
           Clínica de IA / Únete
         </a>
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-white border border-white/20 rounded hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -73,88 +75,89 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
-      <a href="index.html" class="block text-sm font-semibold text-cobalt py-1">Inicio</a>
-      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
-      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
-      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
-      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-white/10 bg-navy px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-semibold text-amber py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-slate-200 py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-slate-200 py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-slate-200 py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-emerald py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
   <main class="flex-1">
-    <!-- HERO -->
-    <section class="relative grid-bg border-b border-border overflow-hidden">
+    <!-- HERO (Estética Diapositiva 1: Navy #0F2A3F + Ámbar #E8A33D + Esmeralda #188B66) -->
+    <section class="relative bg-navy grid-bg-dark border-b border-white/10 text-white overflow-hidden">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-20">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border text-xs font-mono text-muted">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/10 border border-amber/40 text-xs font-mono text-amber">
+              <span class="w-2 h-2 rounded-full bg-emerald"></span>
               ASOCIACIÓN SIN ÁNIMO DE LUCRO · PRINCIPADO DE ASTURIAS
             </div>
 
-            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
-              IA aplicada y transferencia real para la industria y lo público en Asturias.
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.1]">
+              IA aplicada y <em>vibe coding</em> para problemas reales en Asturias.
             </h1>
 
-            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-              Impulsado por profesorado e investigadores de la <strong class="font-semibold text-ink">Universidad de Oviedo</strong>. Conectamos necesidades reales de empresas, salud y concejos con prototipos medibles y canalización directa vía <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-ink">art. 60 LOSU / FUO</span>.
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              Impulsado por profesorado e investigadores de la <strong class="font-semibold text-white">Universidad de Oviedo</strong>. Conectamos necesidades reales de empresas, salud y concejos con prototipos medibles y canalización directa vía <span class="font-mono text-xs bg-white/10 border border-white/15 px-1.5 py-0.5 rounded text-amber">art. 60 LOSU / FUO</span>.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <a href="proyectos.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">
+              <a href="proyectos.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">
                 Explorar escaparate de proyectos
               </a>
-              <a href="participa.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-ink bg-white hover:bg-subtle border border-border rounded-md transition-colors">
+              <a href="participa.html" class="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-emerald hover:bg-emerald/90 rounded transition-colors">
                 Solicitar Clínica de IA
               </a>
             </div>
           </div>
 
+          <!-- Panel derecho arquitectónico (sin SVG amateur) -->
           <div class="lg:col-span-5">
-            <div class="bg-white border border-border rounded-xl p-6 shadow-sm space-y-5">
-              <div class="flex items-center justify-between border-b border-border pb-3">
+            <div class="bg-cream text-navy border border-stoneBorder border-t-[3px] border-t-amber rounded-lg p-6 shadow-lg space-y-5">
+              <div class="flex items-center justify-between border-b border-stoneBorder pb-3">
                 <span class="font-mono text-xs uppercase tracking-wider text-muted">Arquitectura de Transferencia</span>
-                <span class="font-mono text-xs text-cobalt font-medium">UNIOVI · LOSU</span>
+                <span class="font-mono text-xs text-emerald font-semibold">UNIOVI · LOSU</span>
               </div>
 
               <div class="space-y-4">
                 <div class="flex gap-3.5">
-                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">01</div>
+                  <div class="font-mono text-xs font-semibold text-white bg-navy w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">01</div>
                   <div>
-                    <h2 class="text-sm font-semibold text-ink">Diagnóstico abierto en Clínica de IA</h2>
+                    <h2 class="text-sm font-bold text-navy">Diagnóstico abierto en Clínica de IA</h2>
                     <p class="text-xs text-muted mt-0.5 leading-relaxed">Orientación técnica inicial sin coste ni intermediarios para validar viabilidad y datos.</p>
                   </div>
                 </div>
 
                 <div class="flex gap-3.5">
-                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">02</div>
+                  <div class="font-mono text-xs font-semibold text-white bg-emerald w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">02</div>
                   <div>
-                    <h2 class="text-sm font-semibold text-ink">Prototipado rápido y Vibe Coding</h2>
+                    <h2 class="text-sm font-bold text-navy">Prototipado rápido y Vibe Coding</h2>
                     <p class="text-xs text-muted mt-0.5 leading-relaxed">Validación en entorno real antes de acometer grandes inversiones de software.</p>
                   </div>
                 </div>
 
                 <div class="flex gap-3.5">
-                  <div class="font-mono text-xs font-semibold text-cobalt bg-blue-50 border border-blue-100 w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">03</div>
+                  <div class="font-mono text-xs font-semibold text-navy bg-amber w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5">03</div>
                   <div>
-                    <h2 class="text-sm font-semibold text-ink">Contratación directa con grupos UNIOVI</h2>
+                    <h2 class="text-sm font-bold text-navy">Contratación directa con grupos UNIOVI</h2>
                     <p class="text-xs text-muted mt-0.5 leading-relaxed">Sin comisiones de asociación; trazabilidad total y respeto íntegro a la PI previa.</p>
                   </div>
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-border grid grid-cols-3 gap-2 text-center">
-                <div class="bg-subtle rounded p-2">
-                  <div class="font-display font-bold text-ink text-base">0%</div>
+              <div class="pt-3 border-t border-stoneBorder grid grid-cols-3 gap-2 text-center">
+                <div class="bg-stone rounded p-2">
+                  <div class="font-display font-bold text-navy text-base">0%</div>
                   <div class="text-[11px] text-muted">Comisión LAIA</div>
                 </div>
-                <div class="bg-subtle rounded p-2">
-                  <div class="font-display font-bold text-ink text-base">24h</div>
+                <div class="bg-stone rounded p-2">
+                  <div class="font-display font-bold text-navy text-base">24h</div>
                   <div class="text-[11px] text-muted">Registro RRI</div>
                 </div>
-                <div class="bg-subtle rounded p-2">
-                  <div class="font-display font-bold text-ink text-base">5</div>
+                <div class="bg-stone rounded p-2">
+                  <div class="font-display font-bold text-navy text-base">5+1</div>
                   <div class="text-[11px] text-muted">Áreas técnicas</div>
                 </div>
               </div>
@@ -164,74 +167,74 @@
       </div>
     </section>
 
-    <!-- PERFILES: Selector interactivo Empresas vs PDI -->
-    <section class="py-14 sm:py-16 bg-subtle">
+    <!-- PERFILES: Selector interactivo Empresas vs PDI (Fondo Crema #F6F5F0 + Tarjetas #ECEAE3) -->
+    <section class="py-14 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-8">
-          <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Cómo encajas en LAIA</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">
-            Dos caminos claros, una misma metodología de ingeniería
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Enfoque · Dos caminos</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy mt-1 tracking-tight">
+            Un puente práctico entre UNIOVI y el tejido asturiano
           </h2>
         </div>
 
-        <div class="inline-flex p-1 bg-white border border-border rounded-lg mb-7">
-          <button onclick="switchRole('empresas')" id="tab-empresas" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md bg-ink text-white transition-all">
+        <div class="inline-flex p-1 bg-stone border border-stoneBorder rounded-lg mb-7">
+          <button onclick="switchRole('empresas')" id="tab-empresas" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-navy text-white transition-all">
             Empresas, Salud y Concejos
           </button>
-          <button onclick="switchRole('pdi')" id="tab-pdi" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-md text-muted hover:text-ink transition-all">
+          <button onclick="switchRole('pdi')" id="tab-pdi" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded text-muted hover:text-navy transition-all">
             PDI e Investigadores UNIOVI
           </button>
         </div>
 
-        <div id="panel-empresas" class="bg-white border border-border rounded-xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+        <div id="panel-empresas" class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
           <div class="md:col-span-7 space-y-4">
-            <span class="font-mono text-xs text-amberTech bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded">PARA ENTIDADES Y ADMINISTRACIONES</span>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">
+            <span class="font-mono text-xs text-emerald font-semibold uppercase tracking-wider">Para entidades y administraciones</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-navy">
               Accede a la capacidad real en IA de los grupos de investigación de Asturias
             </h3>
             <ul class="space-y-3 text-sm text-muted">
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Portafolio probado:</strong> Casos reales en automatización industrial, gemelos digitales, biomedicina y gestión municipal.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Clínica de IA gratuita:</strong> Trae tu problema técnico y te orientamos sobre viabilidad, datos y enfoque antes de invertir.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Contratación limpia:</strong> Desarrollo a medida contratado directamente con el grupo competente vía art. 60 LOSU / FUO.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">Portafolio probado:</strong> Casos reales en automatización industrial, gemelos digitales, biomedicina y gestión municipal.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">Clínica de IA gratuita:</strong> Trae tu problema técnico y te orientamos sobre viabilidad, datos y enfoque antes de invertir.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">Contratación limpia:</strong> Desarrollo a medida contratado directamente con el grupo competente vía art. 60 LOSU / FUO.</span></li>
             </ul>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">Solicitar sesión en Clínica de IA &rarr;</a>
-              <a href="proyectos.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink border border-border hover:bg-subtle rounded-md transition-colors">Ver casos de éxito</a>
+              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-emerald hover:bg-emerald/90 rounded transition-colors">Solicitar sesión en Clínica de IA &rarr;</a>
+              <a href="proyectos.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-navy bg-cream border border-stoneBorder hover:border-navy/40 rounded transition-colors">Ver casos de éxito</a>
             </div>
           </div>
-          <div class="md:col-span-5 bg-subtle border border-border rounded-lg p-5 space-y-3">
-            <div class="font-mono text-xs text-muted uppercase">Ciclo de trabajo LAIA</div>
+          <div class="md:col-span-5 bg-cream border border-stoneBorder rounded-lg p-5 space-y-3">
+            <div class="font-mono text-xs text-emerald font-semibold uppercase">Enfoque en 4 pasos</div>
             <div class="space-y-2.5 text-xs">
-              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">1. Problema:</span> Necesidad concreta planteada por quien la sufre.</div>
-              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">2. Validación:</span> Prototipo rápido probado en entorno real de uso.</div>
-              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">3. Resultado:</span> Mejora medida en tiempo, coste, calidad o seguridad.</div>
-              <div class="p-3 bg-white border border-border rounded"><span class="font-mono font-bold text-ink">4. Réplica:</span> Herramientas abiertas y escalado vía UNIOVI.</div>
+              <div class="p-3 bg-white border border-stoneBorder rounded"><span class="font-mono font-bold text-navy">1 · Problema:</span> Necesidad concreta planteada por quien la tiene.</div>
+              <div class="p-3 bg-white border border-stoneBorder rounded"><span class="font-mono font-bold text-navy">2 · Solución:</span> Prototipo rápido probado en entorno real de uso.</div>
+              <div class="p-3 bg-white border border-stoneBorder rounded"><span class="font-mono font-bold text-navy">3 · Resultado:</span> Mejora medida en tiempo, coste, calidad o seguridad.</div>
+              <div class="p-3 bg-navy text-white border border-navy rounded"><span class="font-mono font-bold text-amber">4 · Transferencia:</span> Documentación abierta y escalado vía UNIOVI.</div>
             </div>
           </div>
         </div>
 
-        <div id="panel-pdi" class="hidden bg-white border border-border rounded-xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+        <div id="panel-pdi" class="hidden bg-stone border border-stoneBorder border-t-[3px] border-t-amber rounded-lg p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
           <div class="md:col-span-7 space-y-4">
-            <span class="font-mono text-xs text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">PARA INVESTIGADORES UNIOVI</span>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">
+            <span class="font-mono text-xs text-amberDark font-semibold uppercase tracking-wider">Para investigadores UNIOVI</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-navy">
               Suma tus casos prácticos y atrae proyectos de transferencia con reglas blindadas
             </h3>
             <ul class="space-y-3 text-sm text-muted">
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">100% compatible con tu actividad:</strong> Junta Directiva sin retribución; compatible con tus contratos FUO / art. 60 LOSU.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Protección de Propiedad Intelectual:</strong> Respeto íntegro a la titularidad previa de UNIOVI sobre tus desarrollos.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-cobalt font-bold mt-0.5">&#10003;</span><span><strong class="text-ink">Equidad interna auditada:</strong> Registro Único de Demandas en 24h, derecho de origen garantizado y rotación ponderada.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">100% compatible con tu actividad:</strong> Junta Directiva sin retribución; compatible con tus contratos FUO / art. 60 LOSU.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">Protección de Propiedad Intelectual:</strong> Respeto íntegro a la titularidad previa de UNIOVI sobre tus desarrollos.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald font-bold mt-0.5">&#10003;</span><span><strong class="text-navy">Equidad interna auditada:</strong> Registro Único de Demandas en 24h, derecho de origen garantizado y rotación ponderada.</span></li>
             </ul>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Adherirme como socio/a investigador &rarr;</a>
-              <a href="gobernanza.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-ink border border-border hover:bg-subtle rounded-md transition-colors">Leer reglas RRI</a>
+              <a href="participa.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">Adherirme como socio/a investigador &rarr;</a>
+              <a href="gobernanza.html" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-navy bg-cream border border-stoneBorder hover:border-navy/40 rounded transition-colors">Leer reglas RRI</a>
             </div>
           </div>
-          <div class="md:col-span-5 bg-subtle border border-border rounded-lg p-5 space-y-3">
-            <div class="font-mono text-xs text-muted uppercase">Posicionamiento en Asturias</div>
+          <div class="md:col-span-5 bg-cream border border-stoneBorder rounded-lg p-5 space-y-3">
+            <div class="font-mono text-xs text-emerald font-semibold uppercase">Posicionamiento en Asturias</div>
             <div class="space-y-2.5 text-xs">
-              <div class="p-3 bg-white border border-border rounded"><div class="font-semibold text-ink">CEISIA</div><div class="text-muted mt-0.5">Reflexión técnica, educativa, humanística y jurídico-social.</div></div>
-              <div class="p-3 bg-white border border-border rounded"><div class="font-semibold text-ink">Cátedras de empresa</div><div class="text-muted mt-0.5">Formación e investigación ligada a un patrocinador concreto.</div></div>
-              <div class="p-3 bg-blue-50/70 border border-blue-200 rounded"><div class="font-semibold text-cobalt">LAIA (Nuestro espacio)</div><div class="text-ink mt-0.5">Aplicación práctica, prototipado rápido y réplica abierta.</div></div>
+              <div class="p-3 bg-white border border-stoneBorder rounded"><div class="font-semibold text-navy">CEISIA</div><div class="text-muted mt-0.5">Reflexión técnica, educativa, humanística y jurídico-social.</div></div>
+              <div class="p-3 bg-white border border-stoneBorder rounded"><div class="font-semibold text-navy">Cátedras de empresa</div><div class="text-muted mt-0.5">Formación e investigación ligada a un patrocinador concreto.</div></div>
+              <div class="p-3 bg-navy text-white border border-navy rounded"><div class="font-semibold text-amber">LAIA (Nuestro espacio)</div><div class="text-slate-200 mt-0.5">Aplicación práctica, prototipado rápido y réplica abierta.</div></div>
             </div>
           </div>
         </div>
@@ -239,16 +242,16 @@
     </section>
   </main>
 
-  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+  <footer class="border-t border-stoneBorder bg-navy text-slate-300 py-7 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
-        <span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias
+        <span class="font-display font-bold text-white">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias
       </div>
       <div class="flex gap-5 font-mono">
-        <a href="capacidades.html" class="hover:text-ink">CAPACIDADES</a>
-        <a href="proyectos.html" class="hover:text-ink">PROYECTOS</a>
-        <a href="gobernanza.html" class="hover:text-ink">GOBERNANZA</a>
-        <a href="participa.html" class="hover:text-ink">PARTICIPA</a>
+        <a href="capacidades.html" class="hover:text-amber">CAPACIDADES</a>
+        <a href="proyectos.html" class="hover:text-amber">PROYECTOS</a>
+        <a href="gobernanza.html" class="hover:text-amber">GOBERNANZA</a>
+        <a href="participa.html" class="hover:text-amber">PARTICIPA</a>
       </div>
     </div>
   </footer>

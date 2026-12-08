@@ -18,57 +18,58 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            ink: '#0F172A',
-            muted: '#475569',
-            subtle: '#F8FAFC',
-            border: '#E2E8F0',
-            cobalt: '#1D4ED8',
-            cobaltDark: '#1E3A8A',
-            amberTech: '#B45309',
+            navy: '#0F2A3F',
+            cream: '#F6F5F0',
+            stone: '#ECEAE3',
+            stoneBorder: '#DDD9CF',
+            emerald: '#188B66',
+            amber: '#E8A33D',
+            amberDark: '#B4690E',
+            muted: '#4A5562',
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-subtle text-ink antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-cream text-navy antialiased selection:bg-amber/30 selection:text-navy min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-border">
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded bg-ink text-white font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:bg-cobalt transition-colors">L·A</span>
+        <span class="w-8 h-8 rounded bg-white/10 border border-amber/50 text-amber font-display font-bold text-sm flex items-center justify-center tracking-tight">L·A</span>
         <div class="leading-tight">
-          <span class="font-display font-bold text-ink tracking-tight block text-base">LAIA</span>
-          <span class="text-[11px] text-muted hidden sm:block">Laboratorio Abierto de IA</span>
+          <span class="font-display font-bold text-white tracking-tight block text-base">LAIA</span>
+          <span class="text-[11px] text-slate-300 hidden sm:block">Laboratorio Abierto de IA</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-        <a href="index.html" class="hover:text-ink transition-colors">Inicio</a>
-        <a href="capacidades.html" class="hover:text-ink transition-colors">Capacidades</a>
-        <a href="proyectos.html" class="hover:text-ink transition-colors">Proyectos</a>
-        <a href="gobernanza.html" class="hover:text-ink transition-colors">Gobernanza y RRI</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="capacidades.html" class="hover:text-white transition-colors">Capacidades</a>
+        <a href="proyectos.html" class="hover:text-white transition-colors">Proyectos</a>
+        <a href="gobernanza.html" class="hover:text-white transition-colors">Gobernanza y RRI</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="proyectos.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-ink hover:bg-cobalt rounded-md transition-colors">Ver proyectos</a>
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-ink border border-border rounded-md hover:bg-subtle">
+        <a href="proyectos.html" class="inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-navy bg-amber hover:bg-amber/90 rounded transition-colors">Ver proyectos</a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-white border border-white/20 rounded hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden border-b border-border bg-white px-4 py-4 space-y-3">
-      <a href="index.html" class="block text-sm font-medium text-ink py-1">Inicio</a>
-      <a href="capacidades.html" class="block text-sm font-medium text-ink py-1">Capacidades y formatos</a>
-      <a href="proyectos.html" class="block text-sm font-medium text-ink py-1">Escaparate de proyectos</a>
-      <a href="gobernanza.html" class="block text-sm font-medium text-ink py-1">Gobernanza y RRI</a>
-      <a href="participa.html" class="block text-sm font-semibold text-cobalt py-1">Plantear reto o adherirse &rarr;</a>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-white/10 bg-navy px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-slate-200 py-1">Inicio</a>
+      <a href="capacidades.html" class="block text-sm font-medium text-slate-200 py-1">Capacidades y formatos</a>
+      <a href="proyectos.html" class="block text-sm font-medium text-slate-200 py-1">Escaparate de proyectos</a>
+      <a href="gobernanza.html" class="block text-sm font-medium text-slate-200 py-1">Gobernanza y RRI</a>
+      <a href="participa.html" class="block text-sm font-semibold text-amber py-1">Plantear reto o adherirse &rarr;</a>
     </div>
   </header>
 
   <main class="flex-1 py-12 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-10">
-        <span class="font-mono text-xs uppercase tracking-wider text-cobalt font-semibold">Contacto y adhesión</span>
-        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink mt-1 tracking-tight">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Contacto y adhesión</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-1 tracking-tight">
           Plantea un reto o únete a LAIA
         </h1>
         <p class="text-muted mt-3 text-base">
@@ -77,19 +78,18 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <!-- Form Empresas -->
-        <div class="bg-white border border-border rounded-xl p-6 sm:p-7">
-          <span class="font-mono text-xs text-cobalt font-semibold">EMPRESAS, SALUD Y CONCEJOS</span>
-          <h2 class="font-display font-bold text-xl text-ink mt-1.5">Solicitar sesión en la Clínica de IA</h2>
+        <div class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-6 sm:p-7">
+          <span class="font-mono text-xs text-emerald font-semibold">EMPRESAS, SALUD Y CONCEJOS</span>
+          <h2 class="font-display font-bold text-xl text-navy mt-1.5">Solicitar sesión en la Clínica de IA</h2>
           <p class="text-sm text-muted mt-1 mb-5">Describe brevemente tu necesidad y te orientamos sobre viabilidad técnica y grupos competentes.</p>
           <form id="formEmpresa" class="space-y-4">
             <div>
-              <label for="empNombre" class="block text-xs font-semibold text-ink mb-1">Entidad y persona de contacto</label>
-              <input type="text" id="empNombre" required placeholder="Ej. Empresa Asturiana S.L. · Ana García" class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt" />
+              <label for="empNombre" class="block text-xs font-semibold text-navy mb-1">Entidad y persona de contacto</label>
+              <input type="text" id="empNombre" required placeholder="Ej. Empresa Asturiana S.L. · Ana García" class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-emerald" />
             </div>
             <div>
-              <label for="empLinea" class="block text-xs font-semibold text-ink mb-1">Línea de interés</label>
-              <select id="empLinea" class="w-full px-3 py-2 text-sm border border-border rounded-md bg-white focus:outline-none focus:border-cobalt">
+              <label for="empLinea" class="block text-xs font-semibold text-navy mb-1">Línea de interés</label>
+              <select id="empLinea" class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-emerald">
                 <option>Simplificación de procedimientos</option>
                 <option>Automatización de procesos</option>
                 <option>Gemelos digitales</option>
@@ -99,76 +99,74 @@
               </select>
             </div>
             <div>
-              <label for="empDesc" class="block text-xs font-semibold text-ink mb-1">Problema o reto</label>
-              <textarea id="empDesc" rows="3" required placeholder="Qué proceso quieres mejorar, qué datos tienes y qué resultado buscas..." class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt"></textarea>
+              <label for="empDesc" class="block text-xs font-semibold text-navy mb-1">Problema o reto</label>
+              <textarea id="empDesc" rows="3" required placeholder="Qué proceso quieres mejorar, qué datos tienes y qué resultado buscas..." class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-emerald"></textarea>
             </div>
-            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-cobalt hover:bg-cobaltDark rounded-md transition-colors">
+            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-emerald hover:bg-emerald/90 rounded transition-colors">
               Generar solicitud para Clínica de IA
             </button>
-            <div id="toastEmpresa" class="hidden p-3 text-xs bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-md"></div>
+            <div id="toastEmpresa" class="hidden p-3 text-xs bg-white text-navy border-l-[3px] border-l-emerald rounded"></div>
           </form>
         </div>
 
-        <!-- Form PDI -->
-        <div class="bg-white border border-border rounded-xl p-6 sm:p-7">
-          <span class="font-mono text-xs text-amberTech font-semibold">PDI E INVESTIGADORES UNIOVI</span>
-          <h2 class="font-display font-bold text-xl text-ink mt-1.5">Únete como socio/a investigador</h2>
+        <div class="bg-stone border border-stoneBorder border-t-[3px] border-t-amber rounded-lg p-6 sm:p-7">
+          <span class="font-mono text-xs text-amberDark font-semibold">PDI E INVESTIGADORES UNIOVI</span>
+          <h2 class="font-display font-bold text-xl text-navy mt-1.5">Únete como socio/a investigador</h2>
           <p class="text-sm text-muted mt-1 mb-5">Aporta tu primer caso práctico al portafolio y participa en la red de transferencia.</p>
           <form id="formPDI" class="space-y-4">
             <div>
-              <label for="pdiNombre" class="block text-xs font-semibold text-ink mb-1">Nombre, departamento y grupo</label>
-              <input type="text" id="pdiNombre" required placeholder="Ej. Prof. Carlos López · Dpto. Informática · Grupo X" class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt" />
+              <label for="pdiNombre" class="block text-xs font-semibold text-navy mb-1">Nombre, departamento y grupo</label>
+              <input type="text" id="pdiNombre" required placeholder="Ej. Prof. Carlos López · Dpto. Informática · Grupo X" class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-navy" />
             </div>
             <div>
-              <label for="pdiRol" class="block text-xs font-semibold text-ink mb-1">Modalidad de participación</label>
-              <select id="pdiRol" class="w-full px-3 py-2 text-sm border border-border rounded-md bg-white focus:outline-none focus:border-cobalt">
+              <label for="pdiRol" class="block text-xs font-semibold text-navy mb-1">Modalidad de participación</label>
+              <select id="pdiRol" class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-navy">
                 <option>Socio/a Promotor o de Número (con caso para portafolio)</option>
                 <option>Participar en Clínica de IA / Sesiones intensivas</option>
                 <option>Proponer retos de TFG / TFM abiertos</option>
               </select>
             </div>
             <div>
-              <label for="pdiCaso" class="block text-xs font-semibold text-ink mb-1">Caso real o capacidad técnica</label>
-              <textarea id="pdiCaso" rows="3" required placeholder="Breve descripción de tu línea en IA, vibe coding o aplicación real..." class="w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:border-cobalt"></textarea>
+              <label for="pdiCaso" class="block text-xs font-semibold text-navy mb-1">Caso real o capacidad técnica</label>
+              <textarea id="pdiCaso" rows="3" required placeholder="Breve descripción de tu línea en IA, vibe coding o aplicación real..." class="w-full px-3 py-2 text-sm border border-stoneBorder rounded bg-white focus:outline-none focus:border-navy"></textarea>
             </div>
-            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-ink hover:bg-cobalt rounded-md transition-colors">
+            <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-navy hover:bg-navy/90 rounded transition-colors">
               Generar solicitud de adhesión PDI
             </button>
-            <div id="toastPDI" class="hidden p-3 text-xs bg-blue-50 text-blue-900 border border-blue-200 rounded-md"></div>
+            <div id="toastPDI" class="hidden p-3 text-xs bg-white text-navy border-l-[3px] border-l-amber rounded"></div>
           </form>
         </div>
       </div>
 
-      <!-- Hoja de ruta 90 días -->
       <div class="mt-12">
-        <span class="font-mono text-xs uppercase tracking-wider text-muted font-semibold">Hoja de ruta · Primeros 90 días</span>
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald font-semibold">Hoja de ruta · Primeros 90 días</span>
         <div class="grid sm:grid-cols-3 gap-4 mt-4">
-          <div class="bg-white border border-border rounded-xl p-5">
-            <div class="font-mono text-xs text-cobalt font-semibold">SEMANAS 1–3</div>
-            <h3 class="font-display font-bold text-base text-ink mt-1">Constitución y portafolio</h3>
+          <div class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-5">
+            <div class="font-mono text-xs text-emerald font-semibold">SEMANAS 1–3</div>
+            <h3 class="font-display font-bold text-base text-navy mt-1">Constitución y portafolio</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Acta fundacional, inscripción en el Principado, web y portafolio inicial de 10–12 casos.</p>
           </div>
-          <div class="bg-white border border-border rounded-xl p-5">
-            <div class="font-mono text-xs text-cobalt font-semibold">SEMANAS 4–6</div>
-            <h3 class="font-display font-bold text-base text-ink mt-1">Presentación pública</h3>
+          <div class="bg-stone border border-stoneBorder border-t-[3px] border-t-emerald rounded-lg p-5">
+            <div class="font-mono text-xs text-emerald font-semibold">SEMANAS 4–6</div>
+            <h3 class="font-display font-bold text-base text-navy mt-1">Presentación pública</h3>
             <p class="text-xs text-muted mt-1.5 leading-relaxed">Demostraciones en vivo y arranque de tres proyectos iniciales con empresas o instituciones.</p>
           </div>
-          <div class="bg-white border border-border rounded-xl p-5">
-            <div class="font-mono text-xs text-amberTech font-semibold">SEMANAS 7–12</div>
-            <h3 class="font-display font-bold text-base text-ink mt-1">Primeras réplicas</h3>
-            <p class="text-xs text-muted mt-1.5 leading-relaxed">Sesiones intensivas, convocatoria abierta de retos y balance de impacto a los 90 días.</p>
+          <div class="bg-navy text-white border border-navy border-t-[3px] border-t-amber rounded-lg p-5">
+            <div class="font-mono text-xs text-amber font-semibold">SEMANAS 7–12</div>
+            <h3 class="font-display font-bold text-base text-white mt-1">Primeras réplicas</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Sesiones intensivas, convocatoria abierta de retos y balance de impacto a los 90 días.</p>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <footer class="border-t border-border bg-white py-8 text-xs text-muted">
+  <footer class="border-t border-stoneBorder bg-navy text-slate-300 py-7 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <div><span class="font-display font-bold text-ink">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
+      <div><span class="font-display font-bold text-white">LAIA</span> · Laboratorio Abierto de Inteligencia Artificial · Principado de Asturias</div>
       <div class="flex gap-5 font-mono">
-        <a href="index.html" class="hover:text-ink">INICIO</a>
-        <a href="proyectos.html" class="hover:text-ink">PROYECTOS</a>
+        <a href="index.html" class="hover:text-amber">INICIO</a>
+        <a href="proyectos.html" class="hover:text-amber">PROYECTOS</a>
       </div>
     </div>
   </footer>
